@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rocky Robot Presentation</title>
+<meta name="claude:search" content="An animated slide presentation about a small four-legged walking robot built from off-the-shelf parts. A yellow robot drawing on a white page moves between slides: it comes apart into labelled parts, lifts its shell for the design slide, shows its wiring, changes poses and walks. Page through with the arrow keys or buttons; some slides have buttons that play chord sounds and run the demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  student engineering talk: clean, friendly, a little playful
+   IDEA   an exploded-view assembly sheet that comes alive: one yellow robot is the whole deck
+   PICTURE the Sesame robot in flat yellow, every part separate so it can fly apart and back
+   COLOUR pure white ground, ink #17181B, robot yellow #FFC629, blue #2F6FDB for signals, red for warnings
+   TYPE   Archivo (wide, heavy for headings) + JetBrains Mono for commands
+   LAYOUT 1920x1080 stage scaled to fit; robot and text trade sides slide by slide */
+:root{--bg:#fff;--ink:#17181B;--mute:#5B6068;--line:#E8E6DF;--y:#FFC629;--yt:#FFF4CC;--blue:#2F6FDB;--red:#E5484D;--green:#1A9E5A;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow:hidden}
+.view{position:fixed;left:0;right:0;top:0;bottom:64px;overflow:hidden;background:#fff}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#fff}
+#bot{position:absolute;left:0;top:0;width:1920px;height:1080px;z-index:1;pointer-events:none;overflow:visible}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="view" id="view"><div class="stage" id="stage">
+
+<style>
+.slide{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .3s}
+.slide .in{opacity:0;transform:translateY(24px);transition:opacity .25s,transform .25s}
+.slide.on .in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms + 300ms)}
+.slide button,.slide a{pointer-events:auto}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.02em;line-height:1.04}
+.slide h2{position:absolute;left:128px;top:104px;font-size:66px;font-stretch:118%;max-width:1360px;text-wrap:balance}
+.sub{position:absolute;left:128px;top:192px;font-size:28px;line-height:1.35;color:var(--mute);max-width:1300px;margin:0}
+.col{position:absolute;top:300px;width:780px}
+.col h3{font-size:30px;font-weight:750;margin:0 0 6px}
+.col p{font-size:25px;line-height:1.4;margin:0 0 28px;color:#2A2D32}
+code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06em .32em;border-radius:6px;white-space:nowrap}
+.tag{position:absolute;width:300px;margin-left:-150px;text-align:center}
+.tag b{display:block;font-size:23px;font-weight:750;line-height:1.2}
+.tag span{display:block;font-size:19px;color:var(--mute);line-height:1.3}
+.card{background:#fff;border:2px solid var(--line);border-radius:20px;padding:24px 26px}
+.card h3{font-size:27px;font-weight:750;margin-bottom:8px}
+.card p{font-size:21px;line-height:1.38;margin:0;color:#33363B}
+.pill{position:absolute;font:700 19px Archivo,system-ui,sans-serif;background:var(--ink);color:#fff;border-radius:999px;padding:4px 14px;white-space:nowrap}
+.btn{font:700 21px var(--mono);border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:14px;padding:10px 18px;min-height:48px;cursor:pointer;transition:background .15s,transform .1s}
+.btn:hover{background:var(--yt)}
+.btn:active{transform:translateY(2px)}
+.btn:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.btn.y{background:var(--y)}
+.term{background:#15171A;color:#E8EAED;border-radius:18px;padding:22px 26px;font:500 22px/1.6 var(--mono)}
+.term .p{color:var(--y)}
+.term .r{color:#8FA3B8}
+.ov{position:absolute;inset:0;width:1920px;height:1080px}
+</style>
+
+<svg id="bot" viewBox="0 0 1920 1080" aria-hidden="true">
+<style>
+.tiny{font:700 7px Archivo,sans-serif;text-anchor:middle}
+.lbl{font:800 14px Archivo,sans-serif;text-anchor:middle}
+.eye>*{opacity:0;fill:#EAF4FF;transition:opacity .18s,transform .12s;transform-box:fill-box;transform-origin:center}
+.eye .h,.eye .o{fill:none;stroke:#EAF4FF}
+.eye[data-s=n] .n,.eye[data-s=h] .h,.eye[data-s=s] .s,.eye[data-s=z] .z,.eye[data-s=f] .f,.eye[data-s=o] .o,.eye[data-s=b] .b,.eye[data-s=m] .m{opacity:1}
+.blink .n,.blink .b,.blink .m,.blink .f{transform:scaleY(.08)}
+.eyes{transition:transform .35s ease}
+.zz,.qm{opacity:0;fill:#EAF4FF;font:700 14px 'JetBrains Mono',monospace;transition:opacity .3s}
+.f-sleepy .zz,.f-curious .qm{opacity:1}
+.zz text{animation:zz 2.4s ease-in-out infinite}
+.zz text+text{animation-delay:1.2s}
+@keyframes zz{0%{opacity:0;transform:translate(0,4px)}40%{opacity:1}100%{opacity:0;transform:translate(6px,-10px)}}
+.w{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 0;animation:draw 1s cubic-bezier(.3,.6,.2,1) both;animation-delay:var(--d,0s)}
+.w.dash{stroke-dasharray:.018 .012;animation:fadein .6s both;animation-delay:var(--d,0s)}
+@keyframes draw{from{stroke-dasharray:0 1}to{stroke-dasharray:1 0}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.dot,.gnd{animation:fadein .4s both;animation-delay:var(--d,0s)}
+#trayline{transition:opacity .6s}
+</style>
+<line id="trayline" x1="110" y1="922" x2="1810" y2="922" stroke="#E8E6DF" stroke-width="2" opacity="0"/>
+<g id="parts"></g>
+<g id="wires"></g>
+</svg>
+
+<!-- 1 · Title -->
+<section class="slide" data-n="1">
+<style>
+.t1{position:absolute;left:1030px;top:250px;width:790px}
+.t1 h1{font-size:230px;font-stretch:125%;line-height:.9;letter-spacing:-.04em}
+.t1 .lead{font-size:34px;line-height:1.3;margin:34px 0 46px;color:#2A2D32;text-wrap:balance}
+.t1 .meta{font-size:24px;line-height:1.5;color:var(--mute);margin:0}
+.t1 .meta b{color:var(--ink)}
+.hint{position:absolute;left:1030px;top:930px;font-size:21px;color:var(--mute)}
+</style>
+<div class="t1">
+<h1 class="in" style="--d:0">Rocky</h1>
+<p class="lead in" style="--d:1">A Sesame-based quadruped robot built from cheap, off-the-shelf parts, with an animated face, a chord voice and a climate sensor.</p>
+<p class="meta in" style="--d:2"><b>Team 9:</b> Tamang Suraj, Teshaboev Umidillo, Suyunov Sardor<br>Sensor Engineering, Prof. Gyutae Kim<br>Inha University</p>
+</div>
+<p class="hint in" style="--d:4">Press → or click to begin</p>
+</section>
+
+<!-- 2 · Overview -->
+<section class="slide" data-n="2">
+<h2 class="in">From Sesame to Rocky</h2>
+<div class="col" style="left:128px;width:860px;top:250px">
+<div class="in" style="--d:1"><h3>Goal</h3><p>Build a small four-legged walking robot from Dorian Todd's open-source <b>Sesame robot</b> (Apache-2.0), using cheap modules instead of the original custom PCBs, then add sensors, a screen and sound.</p></div>
+<div class="in" style="--d:2"><h3>Theme</h3><p>The robot "talks" in musical chords and shows animated eyes, inspired by <b>Rocky</b> from <i>Project Hail Mary</i>.</p></div>
+<div class="in" style="--d:3"><h3>Why Sesame</h3><p>Small, well documented, eight servos and ready-made walking gaits. Its custom PCBs were too slow and expensive to order within one semester.</p></div>
+</div>
+</section>
+
+<!-- 3 · Team -->
+<section class="slide" data-n="3">
+<style>
+.team{position:absolute;left:128px;top:330px;width:1250px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.team .card{padding:30px 30px 34px}
+.av{width:86px;height:86px;border-radius:50%;background:var(--y);border:3px solid var(--ink);display:grid;place-items:center;font:800 32px Archivo,system-ui,sans-serif;font-stretch:115%;margin-bottom:22px}
+.team h3{font-size:32px}
+.team .id{font-size:20px;color:var(--mute);margin:4px 0 18px;font-variant-numeric:tabular-nums}
+.team p{font-size:23px}
+</style>
+<h2 class="in">Team 9</h2>
+<p class="sub in" style="--d:1">Three people, three jobs.</p>
+<div class="team">
+<div class="card in" style="--d:2"><div class="av">TS</div><h3>Tamang Suraj</h3><div class="id">12230323</div><p>Component research and project documentation</p></div>
+<div class="card in" style="--d:3"><div class="av">TU</div><h3>Teshaboev Umidillo</h3><div class="id">12240217</div><p>Software and coding</p></div>
+<div class="card in" style="--d:4"><div class="av">SS</div><h3>Suyunov Sardor</h3><div class="id">12230321</div><p>Hardware assembly, 3D modeling and printing</p></div>
+</div>
+</section>
+
+<!-- 4 · Parts -->
+<section class="slide" data-n="4">
+<style>
+.sum4{position:absolute;left:900px;top:840px;width:900px;font-size:24px;line-height:1.4;color:#2A2D32;border-top:2px solid var(--line);padding-top:18px}
+</style>
+<h2 class="in">What it's made of</h2>
+<div class="tag in" style="--d:2;left:300px;top:478px"><b>Cover shell</b><span>PLA, original Sesame style</span></div>
+<div class="tag in" style="--d:3;left:640px;top:512px"><b>Legs ×4</b><span>printed, PLA</span></div>
+<div class="tag in" style="--d:3;left:858px;top:512px;width:220px;margin-left:-110px"><b>Hip joints ×4</b><span>hold the leg servos</span></div>
+<div class="tag in" style="--d:4;left:1172px;top:522px"><b>MG90S servo ×8</b><span>metal gear, +2 spares</span></div>
+<div class="tag in" style="--d:4;left:1620px;top:470px"><b>PCA9685</b><span>16-ch PWM driver, I²C</span></div>
+<div class="tag in" style="--d:5;left:300px;top:700px"><b>Frame</b><span>original Sesame, PLA</span></div>
+<div class="tag in" style="--d:5;left:640px;top:735px;width:260px;margin-left:-130px"><b>1.3″ SH1106 OLED</b><span>128×64, the eyes</span></div>
+<div class="tag in" style="--d:6;left:990px;top:775px;width:250px;margin-left:-125px"><b>Arduino Uno R3</b><span>current controller</span></div>
+<div class="tag in" style="--d:6;left:1255px;top:745px;width:230px;margin-left:-115px"><b>ESP32 DevKit</b><span>first controller</span></div>
+<div class="tag in" style="--d:6;left:1500px;top:745px;width:230px;margin-left:-115px"><b>XL4015 buck</b><span>5 A, set to 5.5 V</span></div>
+<div class="tag in" style="--d:7;left:1735px;top:760px;width:220px;margin-left:-110px"><b>DHT11/22</b><span>temp + humidity</span></div>
+<div class="tag in" style="--d:7;left:300px;top:902px"><b>2× 10440 Li-ion</b><span>7.4 V, fits the frame</span></div>
+<div class="tag in" style="--d:7;left:650px;top:898px"><b>Piezo buzzer ×3</b><span>chord voice</span></div>
+<p class="sum4 in" style="--d:8">The frame, legs and shell come from the original Sesame design. Every electronic part is a cheap, off-the-shelf module instead of a custom PCB.</p>
+</section>
+
+<!-- 5 · Servos + driver -->
+<section class="slide" data-n="5">
+<style>
+.pwm{width:780px;height:260px;margin-top:6px}
+.pwm text{font:600 17px Archivo,system-ui,sans-serif;fill:var(--mute)}
+.pwm .pulse{fill:var(--y);transform-box:fill-box;transform-origin:left center;animation:pw 3.2s ease-in-out infinite alternate}
+.pwm .needle{transform-origin:640px 190px;transform:rotate(180deg);animation:nd 3.2s ease-in-out infinite alternate}
+@keyframes pw{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
+@keyframes nd{from{transform:rotate(0deg)}to{transform:rotate(180deg)}}
+</style>
+<h2 class="in">Eight servos, one driver</h2>
+<div class="col" style="left:1000px;top:270px;width:800px">
+<div class="in" style="--d:1"><h3>MG90S metal-gear servos</h3><p>Two joints per leg: 4 hips + 4 legs. Maximum 6 V, so they never see the battery directly.</p></div>
+<div class="in" style="--d:2"><h3>PCA9685 driver</h3><p>16 channels, 12-bit PWM over I²C at <code>0x40</code>. The controller needs only two wires (SDA, SCL) to drive all eight servos.</p></div>
+<div class="in" style="--d:3"><h3>How a servo reads its angle</h3><p style="margin-bottom:6px">A 50 Hz signal: one pulse every 20 ms. The pulse width sets the angle, here 732 to 2929 µs for 0° to 180°.</p></div>
+<svg class="pwm in" style="--d:4" viewBox="0 0 780 260" aria-label="Pulse width from 732 to 2929 microseconds turns the servo from 0 to 180 degrees">
+<path d="M20 170H40" stroke="#17181B" stroke-width="3"/>
+<rect class="pulse" x="40" y="80" width="293" height="90"/>
+<path d="M40 170V80M40 170H470" stroke="#17181B" stroke-width="3" fill="none"/>
+<path d="M478 160l10 20M490 160l10 20" stroke="#17181B" stroke-width="3"/>
+<path d="M508 170H530" stroke="#17181B" stroke-width="3"/>
+<path d="M113 66V184M333 66V184" stroke="#5B6068" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="113" y="56" text-anchor="middle">732 µs</text><text x="333" y="56" text-anchor="middle">2929 µs</text>
+<text x="40" y="210">pulse starts</text><text x="530" y="210" text-anchor="end">next pulse at 20 ms</text>
+<path d="M550 190A90 90 0 0 1 730 190" fill="none" stroke="#E8E6DF" stroke-width="14"/>
+<line class="needle" x1="640" y1="190" x2="560" y2="190" stroke="#17181B" stroke-width="6" stroke-linecap="round"/>
+<circle cx="640" cy="190" r="10" fill="#FFC629" stroke="#17181B" stroke-width="3"/>
+<text x="550" y="222" text-anchor="middle">0°</text><text x="730" y="222" text-anchor="middle">180°</text>
+</svg>
+</div>
+</section>
+
+<!-- 6 · Controller -->
+<section class="slide" data-n="6">
+<style>
+.x6{position:absolute;left:160px;top:380px;width:280px;height:170px}
+.x6::before,.x6::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:12px;margin-top:-6px;background:var(--red);border-radius:6px;transform:rotate(28deg)}
+.x6::after{transform:rotate(-28deg)}
+.arrow6{position:absolute;left:400px;top:560px;width:120px;height:80px}
+</style>
+<h2 class="in">The brain: ESP32, then Uno</h2>
+<div class="x6 in" style="--d:3"></div>
+<div class="pill in" style="--d:3;left:170px;top:300px;background:var(--red)">ESP32: damaged Dec 7</div>
+<svg class="arrow6 in" style="--d:4" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 10C40 10 70 26 92 60" fill="none" stroke="#17181B" stroke-width="5" stroke-linecap="round"/><path d="M76 58l18 6 2-19" fill="none" stroke="#17181B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="pill in" style="--d:5;left:470px;top:840px">Arduino Uno R3: current</div>
+<div class="col" style="left:1000px;top:270px;width:800px">
+<div class="in" style="--d:1"><h3>First: ESP32 DevKit</h3><p>Three PWM channels play true 3-note chords. It was destroyed by a wiring mistake (more on that later).</p></div>
+<div class="in" style="--d:2"><h3>Now: Arduino Uno R3 clone</h3><p>Ported with a few tricks to fit 2 KB of RAM:</p></div>
+<div class="in" style="--d:3"><p style="margin:-14px 0 28px">Page-buffer OLED mode: 128 B instead of 1 KB.<br>No <code>String</code> class; text kept in flash with <code>F()</code>.<br>Serial at 9600 baud: the clone was unreliable at 115200.</p></div>
+<div class="in" style="--d:4"><h3>Sound on AVR</h3><p>The Uno plays one tone at a time, so chords become fast arpeggios across the three buzzers.</p></div>
+</div>
+</section>
+
+<!-- 7 · Face, voice, sense -->
+<section class="slide" data-n="7">
+<style>
+.says{position:absolute;left:120px;top:830px;width:820px;display:flex;flex-wrap:wrap;gap:12px}
+.says .lab{width:100%;font-size:20px;color:var(--mute)}
+.sense7{position:absolute;left:620px;top:600px;width:200px;display:flex;justify-content:center}
+.out7{position:absolute;left:540px;top:668px;width:320px;font-size:19px;line-height:1.35;color:var(--mute);text-align:center;min-height:52px}
+</style>
+<h2 class="in">Face, voice and sense</h2>
+<div class="sense7 in" style="--d:5"><button class="btn" data-act="sense">sense</button></div>
+<p class="out7 in" style="--d:5" id="out7">Prints temperature and humidity to the Serial Monitor.</p>
+<div class="says in" style="--d:6">
+<span class="lab">Try the voice (plays in your browser):</span>
+<button class="btn y" data-say="hello">say hello</button><button class="btn" data-say="happy">happy</button><button class="btn" data-say="question">question</button><button class="btn" data-say="sad">sad</button><button class="btn" data-say="alarm">alarm</button>
+</div>
+<div class="col" style="left:1000px;top:270px;width:800px">
+<div class="in" style="--d:1"><h3>Display: eyes only</h3><p>1.3″ SH1106 OLED, 128×64, I²C at <code>0x3C</code>, sharing the bus with the PCA9685. Eight expressions: normal, sleepy, happy, sad, focused, surprised, curious and wink.</p></div>
+<div class="in" style="--d:2"><h3>Voice: chords</h3><p>Three passive piezo buzzers on D8–D10 play Rocky-style chord "speech": hello, happy, a rising question, a descending minor sad, and an alarm.</p></div>
+<div class="in" style="--d:3"><h3>Sensor: DHT11/DHT22</h3><p>Temperature and relative humidity on D4. The <code>sense</code> command prints both, and the eyes turn curious. We chose it over a gas sensor (see design decisions).</p></div>
+</div>
+</section>
+
+<!-- 8 · Power -->
+<section class="slide" data-n="8">
+<style>
+.volt{position:absolute;left:110px;top:560px;width:800px;height:330px}
+.volt text{font:600 17px Archivo,system-ui,sans-serif;fill:#2A2D32}
+.volt .m{fill:var(--mute)}
+.arr8{position:absolute;left:446px;top:378px;width:90px;height:44px}
+</style>
+<h2 class="in">Power: 7.4 V in, 5.5 V out</h2>
+<svg class="arr8 in" style="--d:3" viewBox="0 0 90 44" aria-hidden="true"><path d="M4 22H78M62 8l16 14-16 14" fill="none" stroke="#17181B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="tag in" style="--d:3;left:280px;top:478px"><b>2× 10440 in series</b><span>AAA size, 3.7 V each</span></div>
+<div class="tag in" style="--d:3;left:660px;top:478px"><b>XL4015 buck</b><span>5 A, output ~5.5 V</span></div>
+<svg class="volt in" style="--d:5" id="volt" viewBox="0 0 800 330" aria-label="Voltage scale from 5 to 8.5 volts"></svg>
+<div class="col" style="left:1000px;top:270px;width:800px">
+<div class="in" style="--d:1"><h3>Battery inside the frame</h3><p>The original battery cavity measures about 52 × 26 × 12.5 mm. Two 10440 cells in an AAA×2 holder fit it and keep the weight low. A 2×18650 pack was too big and heavy.</p></div>
+<div class="in" style="--d:2"><h3>Buck converter for the servos</h3><p>The XL4015 replaced a damaged LM2596, which was only good for about 2 A: borderline for eight servos.</p></div>
+<div class="in" style="--d:3"><h3>Rules we learned</h3><p>A buck needs input ≈ output + 1.5 V, so a low battery makes servo voltage sag. Charge below ~6.6 V; never go under 3.0 V per cell.</p></div>
+</div>
+</section>
+
+<!-- 9 · Design decisions -->
+<section class="slide" data-n="9">
+<style>
+.dec{position:absolute;left:128px;top:280px;width:1240px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.dec .card{padding:22px 24px}
+.dec .v{display:inline-block;font:700 17px Archivo,system-ui,sans-serif;border-radius:999px;padding:2px 12px;margin-bottom:12px;background:#FDE7E7;color:#B42318}
+.dec .v.c{background:#E6EEFB;color:#1D4FA8}
+.dec .v.r{background:var(--yt);color:#7A5600}
+</style>
+<h2 class="in">Design decisions</h2>
+<p class="sub in" style="--d:1">What we tried, swapped or left out, and why.</p>
+<div class="dec">
+<div class="card in" style="--d:2"><span class="v">dropped</span><h3>MQ-135 gas sensor</h3><p>Heater draws ~150 mA and gets hot, outputs up to 5 V (needs a divider), and needs long warm-up and calibration.</p></div>
+<div class="card in" style="--d:3"><span class="v c">considered</span><h3>ENS160 + AHT21</h3><p>A digital air-quality board, looked at as a low-power alternative.</p></div>
+<div class="card in" style="--d:4"><span class="v">not used</span><h3>HC-SR04, MPU6050</h3><p>Ultrasonic "eyes" and IMU mounts were designed into a cover, but left out in the end.</p></div>
+<div class="card in" style="--d:5"><span class="v r">replaced</span><h3>2× 18650 pack</h3><p>Too big and heavy for the original frame. Switched to 10440 cells that fit the stock cavity.</p></div>
+<div class="card in" style="--d:6"><span class="v r">replaced</span><h3>LM2596 buck</h3><p>About 2 A realistic, borderline for 8 servos. Replaced by the XL4015 (5 A).</p></div>
+<div class="card in" style="--d:7"><span class="v">dropped</span><h3>SS-12D00 switch</h3><p>Rated only 0.5 A: too weak for servo current.</p></div>
+</div>
+</section>
+
+<!-- 10 · 3D design -->
+<section class="slide" data-n="10">
+<style>
+.it{list-style:none;margin:0;padding:0;counter-reset:it}
+.it li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;font-size:22px;line-height:1.36;margin-bottom:16px;color:#2A2D32}
+.it li::before{counter-increment:it;content:counter(it);width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 20px Archivo,system-ui,sans-serif}
+.it li.fin::before{background:var(--y)}
+.it b{color:var(--ink)}
+.st{position:absolute;left:740px;width:250px;font-size:20px;line-height:1.32;color:#2A2D32}
+.st b{display:block;font-size:22px;color:var(--ink)}
+</style>
+<h2 class="in">Six covers to get here</h2>
+<p class="sub in" style="--d:1">Parametric OpenSCAD models, measured against the original Sesame parts.</p>
+<svg class="ov in" style="--d:3" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M240 430V712M560 430V712" stroke="#C9C6BC" stroke-width="2.5" stroke-dasharray="8 9"/></svg>
+<div class="st in" style="--d:3;top:318px"><b>Enclosed shell</b>Chamfered, face window for the OLED, roof switch, vents</div>
+<div class="st in" style="--d:4;top:470px"><b>Electronics deck</b>Raised ESP32 bed, PCA9685 and buck inside</div>
+<div class="st in" style="--d:5;top:606px"><b>Battery</b>2× 10440 drops into the frame cavity</div>
+<div class="st in" style="--d:6;top:730px"><b>Original frame</b>Hips need ~17.4 mm of clearance above it</div>
+<div class="col" style="left:1040px;top:300px;width:770px">
+<p class="in" style="--d:1;font-size:22px;margin:0 0 22px;color:var(--mute)">Kept compatible: cover screw holes, servo pockets, 27.8 mm servo tab spacing.</p>
+<ol class="it">
+<li class="in" style="--d:2"><span><b>Tall Uno + PCA9685 head cover.</b> Worked, but top-heavy.</span></li>
+<li class="in" style="--d:3"><span><b>Widened frame, 108 × 97 × 23 mm.</b> Electronics inside, battery deck on top.</span></li>
+<li class="in" style="--d:4"><span><b>ESP32 two-level backpack.</b> Battery slides out of the lower deck.</span></li>
+<li class="in" style="--d:5"><span><b>Battery moved into the frame.</b> The ~52 × 26 × 12.5 mm cavity keeps weight lowest.</span></li>
+<li class="in" style="--d:6"><span><b>Single-level open cover,</b> with or without sensor mounts.</span></li>
+<li class="fin in" style="--d:7"><span><b>Final: enclosed cover in the original style.</b> Body prints upright with tree supports; the shell prints upside down.</span></li>
+</ol>
+</div>
+</section>
+
+<!-- 11 · Wiring -->
+<section class="slide" data-n="11">
+<style>
+.leg11{position:absolute;left:1250px;top:112px;width:560px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 24px;font-size:19px}
+.leg11 span{display:flex;align-items:center;gap:10px}
+.leg11 i{display:inline-block;width:34px;height:6px;border-radius:3px;flex:none}
+.warn{position:absolute;left:1185px;top:262px;width:268px;font-size:18px;line-height:1.3;background:#FDECEC;border:2px solid var(--red);border-radius:14px;padding:10px 14px}
+.warn b{color:#B42318}
+.wl{position:absolute;font-size:19px;color:var(--mute);white-space:nowrap}
+</style>
+<h2 class="in">Wiring (Uno version)</h2>
+<p class="sub in" style="--d:1;max-width:1080px">One I²C bus, two devices with their own addresses. All grounds are common.</p>
+<div class="leg11 in" style="--d:2">
+<span><i style="background:#2F6FDB"></i>SDA (A4)</span><span><i style="background:#8E4EC6"></i>SCL (A5)</span>
+<span><i style="background:#E5484D"></i>5 V logic</span><span><i style="background:#F08C00"></i>3.3 V (OLED)</span>
+<span><i style="background:#0F9D8A"></i>D4, D8–D10 signals</span><span><i style="background:#B42318;height:8px"></i>Servo power, 5.5 V</span>
+</div>
+<div class="pill in" style="--d:4;left:182px;top:450px">OLED 0x3C</div>
+<div class="pill in" style="--d:4;left:430px;top:462px">DHT</div>
+<div class="pill in" style="--d:4;left:1196px;top:452px">PCA9685 0x40</div>
+<div class="wl in" style="--d:4;left:700px;top:348px">2× 10440, 7.4 V</div>
+<div class="wl in" style="--d:4;left:972px;top:350px">XL4015 → 5.5 V</div>
+<div class="wl in" style="--d:4;left:1477px;top:540px">D8</div><div class="wl in" style="--d:4;left:1586px;top:540px">D9</div><div class="wl in" style="--d:4;left:1690px;top:540px">D10</div>
+<div class="wl in" style="--d:5;left:1368px;top:478px">servo signals</div>
+<div class="warn in" style="--d:6"><b>V+ terminal = servo power</b> from the buck. The side-header V+ pin stays empty.</div>
+</section>
+
+<!-- 12 · Channel scan -->
+<section class="slide" data-n="12">
+<style>
+.jl{position:absolute;width:300px;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:#fff;transition:border-color .2s,background .2s}
+.jl b{font-size:24px}
+.jl .c{float:right;font:700 22px var(--mono)}
+.jl span{display:block;font-size:18px;color:var(--mute)}
+.jl.on{border-color:var(--ink);background:var(--yt)}
+.code12{position:absolute;left:128px;top:250px;font:500 22px var(--mono);background:#15171A;color:#E8EAED;border-radius:14px;padding:12px 20px}
+.code12 em{color:var(--y);font-style:normal}
+.term12{position:absolute;left:660px;top:950px;width:600px;text-align:center;padding:12px 20px}
+</style>
+<h2 class="in">Finding every joint with <code style="font-size:.8em">scan</code></h2>
+<div class="code12 in" style="--d:1">const uint8_t CH[8] = {<em>6, 4, 2, 0, 14, 12, 8, 10</em>};  // R1 R2 L1 L2 R4 R3 L3 L4</div>
+<svg class="ov in" style="--d:3" id="lead12" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+<div id="jls"></div>
+<div class="term term12 in" style="--d:4" id="term12"><span class="p">&gt;</span> scan</div>
+</section>
+
+<!-- 13 · Software -->
+<section class="slide" data-n="13">
+<style>
+.feat{list-style:none;padding:0;margin:0}
+.feat li{font-size:23px;line-height:1.38;margin-bottom:16px;padding-left:34px;position:relative;color:#2A2D32}
+.feat li::before{content:"";position:absolute;left:0;top:10px;width:16px;height:16px;border-radius:5px;background:var(--y);border:2px solid var(--ink)}
+.term13{height:262px;overflow:hidden;margin-top:12px}
+.files{font-size:19px;color:var(--mute);margin-top:16px}
+</style>
+<h2 class="in">One sketch runs everything</h2>
+<div class="col" style="left:960px;top:260px;width:850px">
+<ul class="feat">
+<li class="in" style="--d:1">Poses and walking gait ported from the original Sesame firmware</li>
+<li class="in" style="--d:2">Smooth motion: servos glide to targets, with small gaps to cut current spikes</li>
+<li class="in" style="--d:3">Calibration built in: <code>scan</code>, <code>ch N</code>, <code>sweep</code>, per-servo <code>trim</code>, and <code>trims</code> prints a line to paste into the code</li>
+<li class="in" style="--d:4">Every command triggers its own eyes and chord</li>
+</ul>
+<div class="term term13 in" style="--d:5" id="term13"></div>
+<p class="files in" style="--d:6">sesame_rocky_uno.ino (Uno, current), sesame_rocky.ino (ESP32), sesame_calibrate.ino</p>
+</div>
+</section>
+
+<!-- 14 · Poses -->
+<section class="slide" data-n="14">
+<style>
+.tabs{display:flex;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.tabs .btn{font-size:23px;padding:10px 22px}
+.tabs .btn.on{background:var(--y)}
+.pd{display:none}
+.pd.on{display:block}
+.pd h3{font-size:40px;font-stretch:115%;margin-bottom:12px}
+.pd p{font-size:25px}
+.note14{font-size:19px;color:var(--mute)}
+</style>
+<h2 class="in">Poses and gait</h2>
+<div class="col" style="left:1060px;top:280px;width:760px">
+<div class="tabs in" style="--d:1"><button class="btn" data-pose="0">stand</button><button class="btn" data-pose="1">fold</button><button class="btn" data-pose="2">rest</button><button class="btn" data-pose="3">walk</button></div>
+<div class="in" style="--d:2">
+<div class="pd"><h3>stand</h3><p>Hips at a 45° diagonal (R1 135, R2 45, L1 45, L2 135), legs pointing down (R4 0, R3 180, L3 0, L4 180).</p></div>
+<div class="pd"><h3>fold</h3><p>Every servo at 90°, hips parallel to the body. This is the original Sesame "rest".</p></div>
+<div class="pd"><h3>rest (custom)</h3><p>Hips sticking out sideways. Current values: <code>{180, 60, 60, 120, 50, 90, 90, 90}</code></p></div>
+<div class="pd"><h3>walk</h3><p>The original gait: left hips move together against the right hips, while legs lift in diagonal pairs (R3 + L4, then L3 + R4) for stability.</p></div>
+</div>
+<p class="note14 in" style="--d:3">Press → to step through. Front view; the drawing simplifies hip rotation.</p>
+</div>
+</section>
+
+<!-- 15 · Calibration -->
+<section class="slide" data-n="15">
+<style>
+.cal{list-style:none;margin:0;padding:0;counter-reset:c}
+.cal li{display:grid;grid-template-columns:56px 1fr;gap:16px;font-size:24px;line-height:1.38;margin-bottom:20px;color:#2A2D32}
+.cal li::before{counter-increment:c;content:counter(c);width:46px;height:46px;border-radius:50%;background:var(--y);border:2px solid var(--ink);display:grid;place-items:center;font:800 21px Archivo,system-ui,sans-serif}
+.tv{position:absolute;left:1180px;top:270px;width:620px;height:330px}
+.tv text{font:700 20px Archivo,system-ui,sans-serif;fill:#17181B;text-anchor:middle}
+.tv .m{font-weight:500;font-size:17px;fill:#5B6068}
+.never{position:absolute;left:1180px;top:640px;width:330px;font-size:20px;line-height:1.35;background:#FDECEC;border:2px solid var(--red);border-radius:14px;padding:12px 16px}
+</style>
+<h2 class="in">Calibration routine</h2>
+<div class="col" style="left:128px;top:270px;width:960px">
+<ol class="cal">
+<li class="in" style="--d:1"><span><code>scan</code> to map which joint sits on which channel, then set <code>CH[]</code>.</span></li>
+<li class="in" style="--d:2"><span><code>stand</code>, then press each hip joint on at a 45° diagonal with legs pointing down. Check with <code>fold</code>: hips should be parallel.</span></li>
+<li class="in" style="--d:3"><span>Never twist an attached joint by hand. Pull it off the spline and re-seat it (one spline step is ~10–15°).</span></li>
+<li class="in" style="--d:4"><span>Fine-tune small errors with <code>trim</code>, print them with <code>trims</code>, paste into the code, upload, save.</span></li>
+<li class="in" style="--d:5"><span><code>walk</code> test. Try <code>smooth 0</code> / <code>speed 120</code> for snappier steps, on a grippy surface with wires not dragging.</span></li>
+</ol>
+</div>
+<svg class="tv in" style="--d:3" id="tv" viewBox="0 0 620 330" aria-label="Top view: in stand the hips sit at 45 degree diagonals; in fold they lie parallel to the body"></svg>
+<div class="never in" style="--d:6"><b>Spline steps are coarse.</b> Use re-seating for big errors and <code>trim</code> only for small ones.</div>
+</section>
+
+<!-- 16 · ESP32 incident -->
+<section class="slide" data-n="16">
+<style>
+.wlab{position:absolute;font-size:21px;font-weight:700;white-space:nowrap}
+.err{position:absolute;left:300px;top:860px;font:500 21px var(--mono);background:#15171A;color:#FF9C9C;border-radius:12px;padding:10px 18px}
+.smoke{position:absolute;left:440px;top:330px;width:120px;height:120px}
+.smoke i{position:absolute;bottom:0;width:34px;height:34px;border-radius:50%;background:#9AA0A8;opacity:0;animation:puff 3.6s ease-out infinite}
+.smoke i:nth-child(2){left:30px;animation-delay:1.2s}
+.smoke i:nth-child(3){left:60px;animation-delay:2.4s}
+@keyframes puff{0%{opacity:0;transform:translateY(0) scale(.5)}25%{opacity:.45}100%{opacity:0;transform:translateY(-110px) scale(1.6)}}
+.lesson{position:absolute;left:1280px;top:530px;width:520px;background:var(--yt);border:2px solid var(--ink);border-radius:18px;padding:20px 24px;font-size:23px;line-height:1.38}
+.lesson b{display:block;font-size:26px;margin-bottom:4px}
+</style>
+<h2 class="in">The day the ESP32 died</h2>
+<div class="smoke in" style="--d:6" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="pill in" style="--d:3;left:870px;top:330px">PCA9685</div>
+<div class="wlab in" style="--d:7;left:400px;top:656px;color:var(--green)">Correct: 3V3 → VCC (chip logic)</div>
+<div class="wlab in" style="--d:8;left:330px;top:790px;color:#B42318">What happened: 3V3 → V+ (5.5 V servo rail)</div>
+<div class="err in" style="--d:9">invalid header: 0xffffffff  ·  COM errors</div>
+<div class="col" style="left:1280px;top:270px;width:520px">
+<p class="in" style="--d:2">On Dec 7 the ESP32's 3V3 pin was wired to the PCA9685's <b>V+</b> instead of <b>VCC</b>.</p>
+<p class="in" style="--d:3">5.5 V back-fed into the 3.3 V line and damaged the flash chip. We switched to the Uno to keep going.</p>
+</div>
+<div class="lesson in" style="--d:5"><b>Lesson</b>V+ is servo power. VCC is chip logic power. Never connect a logic supply to V+, and measure a wire before connecting a board.</div>
+</section>
+
+<!-- 17 · Other problems -->
+<section class="slide" data-n="17">
+<style>
+.pg{position:absolute;left:128px;top:272px;width:1664px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pg .card{padding:24px 26px;min-height:212px}
+.pg h3{font-size:27px;margin-bottom:10px}
+.pg p{font-size:23px}
+.pg p b{color:var(--green)}
+</style>
+<h2 class="in">Everything else that went wrong</h2>
+<div class="pg">
+<div class="card in" style="--d:1"><h3>Upload: "serial noise or corruption"</h3><p><b>Fix:</b> upload at 115200, hold BOOT, unplug wires while uploading.</p></div>
+<div class="card in" style="--d:2"><h3>"Failed to communicate with flash chip"</h3><p><b>Fix:</b> keep wires off boot/flash pins P0, P2, P12, P15, P6–P11.</p></div>
+<div class="card in" style="--d:3"><h3>Buck had no input voltage</h3><p><b>Fix:</b> a continuity test found a broken wire inside the battery holder.</p></div>
+<div class="card in" style="--d:4"><h3>Melted battery holder</h3><p><b>Fix:</b> tin parts separately, join in 1–2 s, keep the tip clean; buy pre-wired holders.</p></div>
+<div class="card in" style="--d:5"><h3>Wires snapping off the PCA9685</h3><p><b>Fix:</b> screw terminal for power, pin headers with jumpers, strain relief.</p></div>
+<div class="card in" style="--d:6"><h3>Servos jitter at power-on</h3><p><b>Fix:</b> power the controller first, then the battery, or both together.</p></div>
+<div class="card in" style="--d:7"><h3>Garbled Serial on the Uno clone</h3><p><b>Fix:</b> 9600 baud instead of 115200.</p></div>
+<div class="card in" style="--d:8"><h3>Weak walk, R1 and L2 barely swing</h3><p><b>Fix:</b> re-seat joints at 45° in <code>stand</code>, check binding, charge the battery (empty below 6.4 V).</p></div>
+<div class="card in" style="--d:9"><h3>Screws too short for the servo shaft</h3><p><b>Fix:</b> M2.5 × 5 mm machine screws, as in the original Sesame BOM.</p></div>
+</div>
+</section>
+
+<!-- 18 · Theory -->
+<section class="slide" data-n="18">
+<style>
+.th{position:absolute;left:128px;top:262px;width:1664px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.th .card{padding:20px 24px 26px;min-height:340px}
+.th svg{display:block;width:100%;height:124px;margin-bottom:12px}
+.th svg text{font:600 14px Archivo,system-ui,sans-serif;fill:#5B6068}
+.th h3{font-size:27px;margin-bottom:8px}
+.th p{font-size:21.5px}
+</style>
+<h2 class="in">The sensor engineering behind it</h2>
+<div class="th">
+<div class="card in" style="--d:1"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M10 80H40V24H80V80H200V24H240V80H360V24H400V80H470" fill="none" stroke="#17181B" stroke-width="4"/><rect x="40" y="24" width="40" height="56" fill="#FFC629" opacity=".7"/><rect x="200" y="24" width="40" height="56" fill="#FFC629" opacity=".7"/><rect x="360" y="24" width="40" height="56" fill="#FFC629" opacity=".7"/><text x="140" y="100" text-anchor="middle">20 ms</text></svg><h3>Servo PWM</h3><p>50 Hz signal; pulse width sets the angle (732–2929 µs here). The PCA9685 makes 16 channels at 12-bit resolution.</p></div>
+<div class="card in" style="--d:2"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M20 40H460" stroke="#2F6FDB" stroke-width="5"/><path d="M20 62H460" stroke="#8E4EC6" stroke-width="5"/><path d="M150 40V12M170 62V12M330 40V12M350 62V12" stroke="#5B6068" stroke-width="2.5"/><rect x="110" y="0" width="100" height="18" rx="5" fill="#17181B"/><rect x="290" y="0" width="100" height="18" rx="5" fill="#17181B"/><text x="160" y="90" text-anchor="middle">PCA9685 0x40</text><text x="340" y="90" text-anchor="middle">OLED 0x3C</text></svg><h3>I²C bus</h3><p>Two shared wires (SDA, SCL). Several devices can share them because each has a unique address.</p></div>
+<div class="card in" style="--d:3"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M10 70H60V30H80V70H110V30H170V70H200V30H220V70H250V30H310V70H340V30H360V70H470" fill="none" stroke="#0F9D8A" stroke-width="4"/><text x="70" y="96" text-anchor="middle">0</text><text x="140" y="96" text-anchor="middle">1</text><text x="210" y="96" text-anchor="middle">0</text><text x="280" y="96" text-anchor="middle">1</text><text x="350" y="96" text-anchor="middle">0</text></svg><h3>DHT11 / DHT22</h3><p>Single-wire digital protocol for temperature and humidity. DHT11: ~1 Hz, ±2 °C; DHT22 is more accurate. Keep it away from heat sources.</p></div>
+<div class="card in" style="--d:4"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M40 10V84H460" stroke="#C9C6BC" stroke-width="2.5" fill="none"/><path d="M50 18C120 40 200 64 450 76" fill="none" stroke="#E5484D" stroke-width="4"/><text x="48" y="100">ppm →</text><text x="60" y="14">Rs / R0</text></svg><h3>Gas sensing (researched)</h3><p>MQ metal-oxide sensors: heated element, resistance ratio Rs/R0 vs clean air, a calibration curve, warm-up, and a divider for a 3.3 V ADC.</p></div>
+<div class="card in" style="--d:5"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M30 24H190V64H330" fill="none" stroke="#B42318" stroke-width="5"/><path d="M190 24V64" stroke="#B42318" stroke-width="5" stroke-dasharray="6 6"/><text x="100" y="16" text-anchor="middle">7.4 V</text><text x="270" y="56" text-anchor="middle">5.5 V</text><text x="190" y="96" text-anchor="middle">buck: needs ~1.5 V headroom</text></svg><h3>Power electronics</h3><p>Step-down conversion, dropout, current limits, voltage sag under load, and one common ground for everything.</p></div>
+<div class="card in" style="--d:6"><svg viewBox="0 0 480 104" aria-hidden="true"><rect x="190" y="30" width="100" height="44" rx="10" fill="#FFF4CC" stroke="#17181B" stroke-width="3"/><path d="M190 30L140 10M290 30L340 10M190 74L140 94M290 74L340 94" stroke="#17181B" stroke-width="3"/><circle cx="140" cy="10" r="9" fill="#FFC629" stroke="#17181B" stroke-width="3"/><circle cx="340" cy="94" r="9" fill="#FFC629" stroke="#17181B" stroke-width="3"/><circle cx="340" cy="10" r="9" fill="#2F6FDB" stroke="#17181B" stroke-width="3"/><circle cx="140" cy="94" r="9" fill="#2F6FDB" stroke="#17181B" stroke-width="3"/></svg><h3>Gait</h3><p>Crawl and trot ideas. Sesame alternates side pairs of hips while legs lift in diagonal pairs, so two feet always hold the body.</p></div>
+</div>
+</section>
+
+<!-- 19 · Timeline -->
+<section class="slide" data-n="19">
+<style>
+.tl{position:absolute;left:110px;top:664px;width:1700px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
+.tl div{font-size:21px;line-height:1.32;color:#2A2D32;padding-top:6px}
+.tl b{display:block;font-size:23px;color:var(--ink);margin-bottom:4px}
+.tlline{position:absolute;left:110px;top:640px;width:1700px;height:4px;background:var(--ink);border-radius:2px}
+.tldots{position:absolute;left:110px;top:631px;width:1700px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
+.tldots i{width:22px;height:22px;border-radius:50%;background:var(--y);border:3px solid var(--ink)}
+.tldots i:last-child{background:var(--red)}
+</style>
+<h2 class="in">Timeline</h2>
+<p class="sub in" style="--d:1">From research to a walking robot in about six weeks.</p>
+<div class="tlline in" style="--d:1"></div>
+<div class="tldots in" style="--d:2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="tl">
+<div class="in" style="--d:2"><b>Before report 1</b>Research: Sesame design, gaits, parts</div>
+<div class="in" style="--d:3"><b>Late Oct – Nov</b>Servos, PCA9685, LM2596, battery and screws arrive</div>
+<div class="in" style="--d:4"><b>Nov 12</b>First redesigns: Uno cover, widened frame</div>
+<div class="in" style="--d:5"><b>Nov 21–28</b>Soldering, PCA9685 tests on ESP32, power debugging</div>
+<div class="in" style="--d:6"><b>Nov 23</b>Progress Report #2 with CAD figures</div>
+<div class="in" style="--d:7"><b>Nov 28</b>Backpack, battery-in-frame and enclosed cover designs</div>
+<div class="in" style="--d:8"><b>Dec 1–2</b>Calibration sketch, channel map, smooth motion, trims</div>
+<div class="in" style="--d:9"><b>Dec 6</b>Servo swap; OLED eyes, DHT and buzzers</div>
+<div class="in" style="--d:10"><b>Dec 7</b>ESP32 damaged; ported to the Uno</div>
+</div>
+</section>
+
+<!-- 20 · Status -->
+<section class="slide" data-n="20">
+<style>
+.ok{list-style:none;margin:0;padding:0}
+.ok li{font-size:23px;line-height:1.35;margin-bottom:12px;padding-left:40px;position:relative}
+.ok li::before{content:"";position:absolute;left:2px;top:4px;width:22px;height:12px;border-left:4px solid var(--green);border-bottom:4px solid var(--green);transform:rotate(-45deg)}
+.todo{margin:0;padding-left:30px}
+.todo li{font-size:22px;line-height:1.36;margin-bottom:12px;padding-left:6px}
+.todo li::marker{font-weight:800}
+.s20 h3{font-size:30px;margin-bottom:18px}
+</style>
+<h2 class="in">Where we are</h2>
+<div class="col s20" style="left:128px;top:250px;width:520px">
+<h3 class="in" style="--d:1">Working</h3>
+<ul class="ok in" style="--d:2">
+<li>Servo driver and all 8 servos</li><li>Channel mapping and calibration tools</li><li>Smooth poses</li><li>OLED eye animations</li><li>Rocky chord sounds</li><li>DHT readings (Uno version)</li>
+</ul>
+</div>
+<div class="col s20" style="left:700px;top:250px;width:620px">
+<h3 class="in" style="--d:3">Before the demo</h3>
+<ol class="todo in" style="--d:4">
+<li>Charge both sets of 10440 cells.</li>
+<li>Re-seat R1 (and check L2) at 45° in <code>stand</code>, then restore <code>REST_POSE</code> to {120, 60, 60, 120, 50, 90, 90, 90}.</li>
+<li>Save the final <code>CH</code>, <code>trim</code> and <code>REST_POSE</code> lines, plus a backup file.</li>
+<li>Walk tuning: <code>smooth 0</code>, <code>speed 120</code>, grippy surface.</li>
+<li>Optional: a new ESP32, wired right (3V3 → VCC, V+ empty), for true chords.</li>
+<li>Print the final enclosed cover with the OLED in the face window.</li>
+</ol>
+</div>
+</section>
+
+<!-- 21 · Demo / thanks -->
+<section class="slide" data-n="21">
+<style>
+.ty{position:absolute;left:128px;top:150px}
+.ty h1{font-size:150px;font-stretch:122%;letter-spacing:-.035em;line-height:.95}
+.ty p{font-size:40px;font-weight:700;margin:18px 0 0}
+.demo{position:absolute;left:128px;top:560px;width:800px}
+.demo .lab{font-size:22px;color:var(--mute);margin-bottom:14px}
+.demo .row{display:flex;flex-wrap:wrap;gap:12px}
+.demo .btn.on{background:var(--y)}
+.out21{font-size:21px;color:#2A2D32;margin-top:18px;min-height:32px}
+</style>
+<div class="ty"><h1 class="in">Thank you</h1><p class="in" style="--d:1">Questions?</p></div>
+<div class="demo in" style="--d:3">
+<div class="lab">Demo script, step by step (sounds play in your browser):</div>
+<div class="row">
+<button class="btn" data-demo="hello">say hello</button><button class="btn" data-demo="stand">stand</button><button class="btn" data-demo="sense">sense</button><button class="btn" data-demo="walk">walk 6</button><button class="btn" data-demo="happy">say happy</button><button class="btn" data-demo="rest">rest</button>
+<button class="btn y" data-demo="all">▶ run whole demo</button>
+</div>
+<p class="out21" id="out21"></p>
+</div>
+</section>
+
+</div></div>
+
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:12px;padding:0 max(16px,3vw);border-top:1px solid var(--line);background:#fff;z-index:5}
+.nav button{min-width:44px;height:44px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:700 18px Archivo,system-ui,sans-serif;cursor:pointer;padding:0 12px}
+.nav button:hover{background:var(--yt)}
+.nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.prog{flex:1;height:6px;background:#F1EFE8;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--y);transition:width .5s}
+.count{font:600 16px Archivo,system-ui,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+@media (max-width:520px){.nav .fs{display:none}}
+</style>
+<nav class="nav">
+<button id="prev" aria-label="Previous slide">←</button>
+<button id="next" aria-label="Next slide">→</button>
+<div class="prog"><i id="bar"></i></div>
+<span class="count" id="count">1 / 21</span>
+<button class="fs" id="fs" aria-label="Full screen">⛶</button>
+</nav>
+
+<script>
+{
+const D=Math.PI/180, NS='http://www.w3.org/2000/svg';
+const C={y:'#FFC629',yd:'#E9A800',yl:'#FFE58F',yb:'#F1B11A',ink:'#17181B',pcb:'#1F4F86',chip:'#121417',pin:'#D9B23C',srv:'#2A2F36',metal:'#C9CED5',cell:'#2F6FDB',term:'#2E7BE6'};
+const S3=`stroke="${C.ink}" stroke-width="3" stroke-linejoin="round"`, S4=`stroke="${C.ink}" stroke-width="4" stroke-linejoin="round"`;
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const eye=x=>`<g class="eye" transform="translate(${x} 0)" data-s="n"><rect class="n" x="-13" y="-15" width="26" height="30" rx="9"/><path class="h" d="M-14 6Q0 -16 14 6" stroke-width="6" stroke-linecap="round"/><path class="s" d="${x<0?'M-13 -4L13 -12':'M-13 -12L13 -4'}V12Q13 16 9 16H-9Q-13 16 -13 12Z"/><rect class="z" x="-14" y="2" width="28" height="5" rx="2.5"/><rect class="f" x="-14" y="-6" width="28" height="13" rx="4"/><circle class="o" r="13" stroke-width="5"/><rect class="b" x="-16" y="-19" width="32" height="38" rx="11"/><rect class="m" x="-9" y="-2" width="18" height="18" rx="6"/></g>`;
+
+/* ---------- part drawings (local coords, scale 1) ---------- */
+const ART={
+shadow:()=>`<ellipse rx="215" ry="20" fill="${C.ink}" opacity=".09"/>`,
+frame:()=>`<rect x="-150" y="-30" width="300" height="70" rx="16" fill="${C.y}"/><path d="M-146 12H146V24Q146 36 134 36H-134Q-146 36 -146 24Z" fill="${C.yd}"/><path d="M-128 -16H128" stroke="${C.yl}" stroke-width="6" stroke-linecap="round"/><rect x="-150" y="-30" width="300" height="70" rx="16" fill="none" ${S4}/><rect x="-36" y="-10" width="72" height="22" rx="6" fill="${C.yd}" ${S3}/><circle cx="-62" cy="2" r="5" fill="${C.ink}"/><circle cx="62" cy="2" r="5" fill="${C.ink}"/>`,
+shell:()=>`<path d="M-135 60V-18L-98 -60H98L135 -18V60Z" fill="${C.y}"/><path d="M-98 -60H98L135 -18H-135Z" fill="${C.yl}"/><path d="M100 -18H135V60H100ZM-100 -18H-135V60H-100Z" fill="${C.yd}" opacity=".55"/><path d="M-135 60V-18L-98 -60H98L135 -18V60Z" fill="none" ${S4}/><path d="M-135 -18H135" stroke="${C.ink}" stroke-width="3"/><rect x="-72" y="-40" width="144" height="74" rx="12" fill="${C.ink}"/><path d="M-124 6h12M-124 20h12M-124 34h12M112 6h12M112 20h12M112 34h12" stroke="${C.ink}" stroke-width="3.5" stroke-linecap="round"/><rect x="46" y="-72" width="34" height="14" rx="4" fill="${C.ink}"/><rect x="50" y="-69" width="13" height="8" rx="2" fill="#E5484D"/><circle cx="-118" cy="48" r="4" fill="${C.ink}"/><circle cx="118" cy="48" r="4" fill="${C.ink}"/>`,
+oled:()=>`<g class="exd"><rect x="-68" y="-40" width="136" height="94" rx="6" fill="${C.pcb}" ${S3}/>${[-18,-6,6,18].map(x=>`<rect x="${x-2.5}" y="44" width="5" height="10" fill="${C.pin}"/>`).join('')}${[[-60,-33],[60,-33],[-60,46],[60,46]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff" opacity=".85"/>`).join('')}<text x="0" y="40" class="tiny" fill="#CFE0F2">GND  VDD  SCK  SDA</text></g><rect x="-62" y="-30" width="124" height="60" rx="7" fill="#0A0C0F"/><g class="eyes">${eye(-28)}${eye(28)}</g><g class="zz"><text x="40" y="-10">z</text><text x="50" y="-18">z</text></g><text class="qm" x="47" y="-6">?</text>`,
+hip:(m,f)=>`<g transform="scale(${m} 1)"><path d="M0 -22H80A22 22 0 0 1 80 22H0Z" fill="${f}" ${S4}/><path d="M10 -13H50" stroke="${C.yl}" stroke-width="5" stroke-linecap="round"/><rect x="54" y="-13" width="38" height="26" rx="5" fill="${C.srv}" ${S3}/><circle cx="80" cy="0" r="7" fill="#F1F2F4" stroke="${C.ink}" stroke-width="2.5"/><circle r="21" fill="${C.yd}" ${S4}/><circle r="7" fill="${C.ink}"/></g>`,
+leg:(m,f)=>`<g transform="scale(${m} 1)"><path d="M-21 -4Q-21 -24 0 -24Q21 -24 21 -4L14 132H-14Z" fill="${f}" ${S4}/><path d="M11 6L7 122" stroke="${C.yd}" stroke-width="6" stroke-linecap="round"/><path d="M-14 130H14L12 146Q10 160 0 160Q-10 160 -12 146Z" fill="${C.ink}" ${S4}/><circle r="12" fill="#F1F2F4" ${S3}/><circle r="3.5" fill="${C.ink}"/></g>`,
+servo:()=>`<path d="M-16 18C-16 30 -22 36 -26 46" fill="none" stroke="#7A4B2A" stroke-width="3" stroke-linecap="round"/><path d="M-11 18C-11 31 -15 38 -18 48" fill="none" stroke="#E5484D" stroke-width="3" stroke-linecap="round"/><path d="M-6 18C-6 32 -8 40 -10 50" fill="none" stroke="#F08C00" stroke-width="3" stroke-linecap="round"/><rect x="-37" y="-6" width="74" height="9" rx="2" fill="${C.srv}" ${S3}/><rect x="-26" y="-16" width="52" height="34" rx="4" fill="${C.srv}" ${S3}/><rect x="-24" y="-25" width="26" height="9" rx="2" fill="${C.srv}" ${S3}/><rect x="-15" y="-33" width="8" height="8" rx="1.5" fill="#F1F2F4" stroke="${C.ink}" stroke-width="2"/><circle cx="-32" cy="-1.5" r="2.2" fill="#fff"/><circle cx="32" cy="-1.5" r="2.2" fill="#fff"/><text x="0" y="9" class="tiny" fill="#AEB4BC">MG90S</text>`,
+battery:()=>`<path d="M64 -12H80" stroke="#E5484D" stroke-width="4"/><path d="M64 12H80" stroke="${C.ink}" stroke-width="4"/><rect x="-66" y="-30" width="132" height="60" rx="8" fill="#24272D" ${S3}/>${[-13,13].map(y=>`<rect x="-58" y="${y-10}" width="108" height="20" rx="9" fill="${C.cell}" stroke="#0E1B33" stroke-width="2"/><rect x="50" y="${y-5}" width="7" height="10" rx="2" fill="${C.metal}"/><text x="-4" y="${y+3}" class="tiny" fill="#fff">10440  3.7 V</text>`).join('')}`,
+pca:()=>`<rect x="-85" y="-42" width="170" height="84" rx="6" fill="${C.pcb}" ${S3}/>${rep(16,i=>`<rect x="${(-8+i*5.8).toFixed(1)}" y="-38" width="4" height="13" fill="${C.pin}"/>`)}<rect x="-72" y="-42" width="30" height="14" rx="2" fill="${C.term}" stroke="${C.ink}" stroke-width="2"/><circle cx="-63" cy="-35" r="3.5" fill="${C.metal}"/><circle cx="-51" cy="-35" r="3.5" fill="${C.metal}"/><rect x="-24" y="-6" width="40" height="26" rx="2" fill="${C.chip}"/><text x="-4" y="32" class="tiny" fill="#CFE0F2">PCA9685</text>${[-76,-62,-48,-34,-20].map(x=>`<rect x="${x-2.5}" y="36" width="5" height="10" fill="${C.pin}"/>`).join('')}${[[-78,-34],[78,-34],[78,34]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fff" opacity=".85"/>`).join('')}`,
+ctrl:()=>`<rect x="-100" y="-68" width="200" height="136" rx="8" fill="${C.pcb}" ${S3}/><rect x="-112" y="-52" width="34" height="30" rx="2" fill="${C.metal}" ${S3}/><rect x="-108" y="14" width="28" height="30" rx="2" fill="${C.chip}" ${S3}/><rect x="-6" y="-2" width="88" height="22" rx="2" fill="${C.chip}"/>${rep(14,i=>`<rect x="${-2+i*6}" y="-6" width="3" height="4" fill="${C.metal}"/><rect x="${-2+i*6}" y="20" width="3" height="4" fill="${C.metal}"/>`)}${rep(16,i=>`<rect x="${(-62+i*9.5).toFixed(1)}" y="-66" width="6" height="9" fill="${C.chip}"/>`)}<text x="-30" y="-30" class="lbl" fill="#E7F0FA">UNO R3</text>${[['3V3',-84],['5V',-66],['GND',-48],['A4',-24],['A5',-6],['D4',24],['D8',46],['D9',64],['D10',82]].map(([n,x])=>`<rect x="${x-3}" y="58" width="6" height="10" fill="${C.pin}"/><text x="${x}" y="54" class="tiny" fill="#E7F0FA">${n}</text>`).join('')}`,
+esp:()=>`<rect x="-50" y="-30" width="100" height="60" rx="4" fill="${C.chip}" ${S3}/><rect x="-60" y="-9" width="16" height="18" rx="2" fill="${C.metal}" ${S3}/><rect x="0" y="-22" width="46" height="44" rx="2" fill="${C.metal}" stroke="${C.ink}" stroke-width="2"/><path d="M38 -18V-4H32V-14H26V-4" fill="none" stroke="#7D838C" stroke-width="2"/><text x="22" y="12" class="tiny" fill="#4A5059">ESP32</text>${rep(15,i=>`<rect x="${(-46+i*6.4).toFixed(1)}" y="-30" width="3.5" height="6" fill="${C.pin}"/><rect x="${(-46+i*6.4).toFixed(1)}" y="24" width="3.5" height="6" fill="${C.pin}"/>`)}`,
+buck:()=>`<rect x="-60" y="-32" width="120" height="64" rx="5" fill="${C.pcb}" ${S3}/><rect x="-58" y="-22" width="10" height="44" fill="${C.term}"/><rect x="48" y="-22" width="10" height="44" fill="${C.term}"/><circle cx="-16" cy="0" r="20" fill="#2A2E33" ${S3}/><circle cx="-16" cy="0" r="11" fill="none" stroke="#B87333" stroke-width="5"/><circle cx="24" cy="-11" r="12" fill="${C.chip}" stroke="${C.ink}" stroke-width="2"/><path d="M18 -11h12M24 -17v12" stroke="${C.metal}" stroke-width="2"/><rect x="14" y="6" width="20" height="18" rx="2" fill="${C.term}" stroke="${C.ink}" stroke-width="2"/><circle cx="24" cy="15" r="4" fill="${C.pin}"/>`,
+dht:()=>`<rect x="-30" y="-16" width="60" height="62" rx="5" fill="${C.pcb}" ${S3}/>${[-12,0,12].map(x=>`<rect x="${x-2}" y="46" width="4" height="10" fill="${C.pin}"/>`).join('')}<rect x="-24" y="-46" width="48" height="64" rx="5" fill="#F3F4F0" ${S3}/>${rep(15,i=>`<rect x="${-15+(i%3)*11}" y="${-38+Math.floor(i/3)*10}" width="8" height="5" rx="1.5" fill="#A3AAB2"/>`)}<text x="0" y="36" class="tiny" fill="#E7F0FA">DHT</text>`,
+bz:()=>`<path d="M-6 20V34M6 20V34" stroke="#B9BEC5" stroke-width="2.5"/><circle r="22" fill="${C.chip}" ${S3}/><circle r="14" fill="none" stroke="#3A3F46" stroke-width="2"/><circle r="4" fill="#000"/><text x="-11" y="-6" class="tiny" fill="#8A9099">+</text>`
+};
+
+const SERVOS=rep(8,i=>'s'+i+',').split(',').filter(Boolean);
+const ORDER=['shadow','leg_bl','leg_br','hip_bl','hip_br',...SERVOS,'battery','esp','ctrl','buck','dht','bz0','bz1','bz2','pca','frame','shell','oled','hip_fl','hip_fr','leg_fl','leg_fr'];
+const INNER=[...SERVOS,'battery','esp','ctrl','buck','dht','bz0','bz1','bz2','pca'];
+function art(id){
+  if(/^s\d$/.test(id))return ART.servo();
+  if(/^bz\d$/.test(id))return ART.bz();
+  const m=id.match(/^(hip|leg)_(f|b)(l|r)$/);
+  if(m)return ART[m[1]](m[3]==='l'?-1:1,m[2]==='b'?C.yb:C.y);
+  return ART[id]();
+}
+const partsG=document.getElementById('parts');
+const P={};
+ORDER.forEach((id,i)=>{
+  const g=document.createElementNS(NS,'g');g.innerHTML=art(id);partsG.appendChild(g);
+  P[id]={el:g,ex:[...g.querySelectorAll('.exd')],c:{x:200+((i*263)%1520),y:-220-(i%5)*40,r:(i*47)%90-45,s:1,o:0,e:0},f:null,t0:0,del:0,key:''};
+});
+P.oled.el.setAttribute('class','oled f-normal');
+
+/* ---------- kinematics ---------- */
+const LG={fl:{sg:-1,bx:-150,by:0,k:1},fr:{sg:1,bx:150,by:0,k:1},bl:{sg:-1,bx:-116,by:-26,k:.86},br:{sg:1,bx:116,by:-26,k:.86}};
+const L=(x,y,s=1,r=0,o=1,e=0)=>({x,y,s,r,o,e});
+const uni=(h,k)=>({fl:[h,k],fr:[h,k],bl:[h,k],br:[h,k]});
+function legG(c,h,k){const q=LG[c],hr=h*D,kr=k*D;const kx=q.bx+q.sg*80*q.k*Math.cos(hr),ky=q.by+80*q.k*Math.sin(hr);return{kx,ky,fy:ky+158*q.k*Math.cos(kr)}}
+const footOf=ps=>Math.max(legG('fl',...ps.fl).fy,legG('fr',...ps.fr).fy);
+function rig(pl,ps,ref){
+  const s=pl.s,o={},g={};
+  for(const c in LG)g[c]=legG(c,ps[c][0],ps[c][1]);
+  const foot=ref??Math.max(g.fl.fy,g.fr.fy);
+  const cx=pl.x+s*(ps.dx||0),cy=pl.y-s*foot+s*(ps.dy||0);
+  o.frame=L(cx,cy,s);o.shell=L(cx,cy-90*s,s);o.oled=L(cx,cy-94*s,s);
+  for(const c in LG){const q=LG[c];o['hip_'+c]=L(cx+s*q.bx,cy+s*q.by,s*q.k,q.sg*ps[c][0]);o['leg_'+c]=L(cx+s*g[c].kx,cy+s*g[c].ky,s*q.k,-q.sg*ps[c][1]);}
+  o.shadow=L(cx,pl.y,s);
+  INNER.forEach((id,i)=>o[id]=L(cx+((i%5)-2)*24*s,cy-50*s,s*.3,0,0));
+  return o;
+}
+const A=(x,y,s)=>({x,y,s});
+const STAND=uni(15,6), FOOT=footOf(STAND);
+const POSE={
+  stand:()=>STAND, fold:()=>uni(-4,72), rest:()=>uni(2,46),
+  walk:t=>{const ph=t*2*Math.PI*1.4,a=Math.max(0,Math.sin(ph)),b=Math.max(0,-Math.sin(ph)),f=l=>[15-30*l,6+12*l];return{fl:f(a),br:f(a),fr:f(b),bl:f(b),dx:4*Math.sin(ph),dy:-3*Math.abs(Math.cos(ph))}},
+  wave:t=>({...STAND,fr:[-38,108+22*Math.sin(t*7)],dx:-8}),
+  sweep:t=>({...STAND,fl:[15,6+44*(.5-.5*Math.cos(t*2.4))]})
+};
+const fade=m=>{const o={};for(const k in m)o[k]={...m[k],o:0};return o};
+
+function explode(){
+  const o={shell:L(300,390,1.1),frame:L(300,640),oled:L(640,660,1.1,0,1,1),pca:L(1620,400,1.15),ctrl:L(990,690,1.05),esp:L(1260,690,1.1),buck:L(1500,690,1.1),dht:L(1735,680,1.1),battery:L(300,850,1.1),shadow:L(960,1180,1,0,0)};
+  ['fl','fr','bl','br'].forEach((c,i)=>{o['leg_'+c]=L(560,300+i*55,1,-90);o['hip_'+c]=L(800,300+i*55,1,c[1]==='l'?180:0)});
+  for(let i=0;i<8;i++)o['s'+i]=L(1030+(i%4)*95,i<4?330:455);
+  for(let i=0;i<3;i++)o['bz'+i]=L(560+i*90,850,1.1);
+  return o;
+}
+function tray(){
+  const o={shell:L(150,985,.34),frame:L(290,990,.34),pca:L(860,985,.38),ctrl:L(1010,985,.36),esp:L(1140,985,.4),oled:L(1260,985,.36,0,1,1),dht:L(1370,982,.38),buck:L(1650,985,.4),battery:L(1790,985,.4),shadow:L(960,1180,1,0,0)};
+  ['fl','fr','bl','br'].forEach((c,i)=>{o['leg_'+c]=L(395,962+i*15,.3,-90);o['hip_'+c]=L(510,962+i*15,.3,c[1]==='l'?180:0)});
+  for(let i=0;i<8;i++)o['s'+i]=L(630+(i%4)*30,i<4?975:1003,.32);
+  for(let i=0;i<3;i++)o['bz'+i]=L(1460+i*48,985,.42);
+  return o;
+}
+
+/* ---------- face + sound ---------- */
+const FX={normal:['n','n'],happy:['h','h'],sad:['s','s'],sleepy:['z','z'],focused:['f','f'],surprised:['o','o'],curious:['b','m'],wink:['n','h']};
+const eyesEl=[...P.oled.el.querySelectorAll('.eye')],eg=P.oled.el.querySelector('.eyes');let curFace='normal';
+function face(x){curFace=x;const m=FX[x]||FX.normal;eyesEl[0].dataset.s=m[0];eyesEl[1].dataset.s=m[1];P.oled.el.setAttribute('class','oled f-'+x);eg.style.transform='translate(0px,0px)'}
+setInterval(()=>{if(['normal','curious','focused','wink'].includes(curFace)){eg.classList.add('blink');setTimeout(()=>eg.classList.remove('blink'),140)}},3200);
+setInterval(()=>{if(curFace==='normal'){const dx=[-8,0,8,0][Math.random()*4|0],dy=[-3,0,3][Math.random()*3|0];eg.style.transform=`translate(${dx}px,${dy}px)`}},1800);
+
+let AC=null;
+function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}
+const midi=n=>440*2**((n-69)/12);
+const SONG={hello:[[[60,64,67],.16],[[65,69,72],.16],[[67,71,74,79],.36]],happy:[[[60,64,67],.12],[[64,67,72],.12],[[67,72,76],.12],[[72,76,79,84],.38]],question:[[[60,64,67],.18],[[62,66,69],.18],[[64,68,71,76],.36]],sad:[[[69,72,76],.26],[[65,69,72],.26],[[64,67,71],.26],[[57,60,64],.5]],alarm:[[[81],.11],[[76],.11],[[81],.11],[[76],.11],[[81],.11],[[76],.11],[[81,88],.3]]};
+const SAYFACE={hello:'wink',happy:'happy',question:'curious',sad:'sad',alarm:'surprised'};
+function tone(a,f,t,d,v){const o=a.createOscillator(),g=a.createGain(),lp=a.createBiquadFilter();o.type='square';o.frequency.value=f;lp.type='lowpass';lp.frequency.value=2400;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(lp);lp.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05)}
+function play(name){try{const a=ac();let t=a.currentTime+.03;for(const [ns,d] of SONG[name]){ns.forEach((n,j)=>tone(a,midi(n),t+j*.02,d*1.15,.06/Math.sqrt(ns.length)));t+=d}}catch(e){}}
+
+/* ---------- wires ---------- */
+const PINS={ctrl:{v33:[-84,68],v5:[-66,68],gnd:[-48,68],a4:[-24,68],a5:[-6,68],d4:[24,68],d8:[46,68],d9:[64,68],d10:[82,68]},pca:{gnd:[-76,46],scl:[-62,46],sda:[-48,46],vcc:[-34,46],vph:[-20,46],tvp:[-51,-42],tgnd:[-63,-42],out:[85,-30]},oled:{gnd:[-18,54],vdd:[-6,54],sck:[6,54],sda:[18,54]},dht:{vcc:[-12,56],data:[0,56],gnd:[12,56]},bz:{sig:[-6,34],gnd:[6,34]},buck:{inp:[-60,-12],inn:[-60,12],outp:[60,-12],outn:[60,12]},battery:{p:[80,-12],n:[80,12]},esp:{v33:[-44,30]}};
+const pin=(lay,id,n)=>{const p=lay[id],q=PINS[id.replace(/\d$/,'')][n];return[+(p.x+q[0]*p.s).toFixed(1),+(p.y+q[1]*p.s).toFixed(1)]};
+const W=(d,col,w,dl,cls='')=>`<path class="w ${cls}" pathLength="1" d="${d}" stroke="${col}" stroke-width="${w}" style="--d:${dl}s"/>`;
+const bus=(a,b,y)=>`M${a[0]} ${a[1]}V${y}H${b[0]}V${b[1]}`;
+const dot=(x,y,col,dl)=>`<circle class="dot" cx="${x}" cy="${y}" r="6" fill="${col}" style="--d:${dl}s"/>`;
+const gnd=([x,y],dl)=>`<path class="gnd" d="M${x} ${y}v14M${x-9} ${y+14}h18M${x-6} ${y+19}h12M${x-3} ${y+24}h6" stroke="${C.ink}" stroke-width="2.5" fill="none" style="--d:${dl}s"/>`;
+
+const WL={oled:L(250,540,1.3,0,1,1),dht:L(480,560,1.3),ctrl:L(840,540,1.5),pca:L(1230,560,1.5),bz0:L(1500,600,1.3),bz1:L(1610,600,1.3),bz2:L(1720,600,1.3),battery:L(760,300,1.2),buck:L(1040,300,1.3)};
+for(let i=0;i<8;i++)WL['s'+i]=L(1530+(i%4)*80,i<4?300:400,.75);
+function wiring(){
+  const p=(id,n)=>pin(WL,id,n);let h='';
+  const tracks=[['#2F6FDB',720,p('oled','sda'),p('pca','sda'),p('ctrl','a4')],['#8E4EC6',750,p('oled','sck'),p('pca','scl'),p('ctrl','a5')],['#E5484D',780,p('dht','vcc'),p('pca','vcc'),p('ctrl','v5')],['#F08C00',810,p('oled','vdd'),p('ctrl','v33')],['#0F9D8A',840,p('dht','data'),p('ctrl','d4')],['#0F9D8A',870,p('ctrl','d8'),p('bz0','sig')],['#0F9D8A',900,p('ctrl','d9'),p('bz1','sig')],['#0F9D8A',930,p('ctrl','d10'),p('bz2','sig')]];
+  tracks.forEach(([col,y,a,b,tap],i)=>{const dl=.2+i*.12;h+=W(bus(a,b,y),col,4,dl);if(tap){h+=W(`M${tap[0]} ${tap[1]}V${y}`,col,4,dl+.3)+dot(tap[0],y,col,dl+.8)}});
+  [p('oled','gnd'),p('dht','gnd'),p('ctrl','gnd'),p('pca','gnd'),p('bz0','gnd'),p('bz1','gnd'),p('bz2','gnd')].forEach(g=>h+=gnd(g,1.2));
+  const bp=p('battery','p'),bn=p('battery','n'),ip=p('buck','inp'),inn=p('buck','inn'),op=p('buck','outp'),on=p('buck','outn'),tv=p('pca','tvp'),tg=p('pca','tgnd'),out=p('pca','out');
+  h+=W(`M${bp[0]} ${bp[1]}H908V${ip[1]}H${ip[0]}`,'#E5484D',5,1.3)+W(`M${bn[0]} ${bn[1]}H908V${inn[1]}H${inn[0]}`,C.ink,5,1.3);
+  h+=W(`M${op[0]} ${op[1]}H${tv[0]}V${tv[1]}`,'#B42318',6,1.6)+W(`M${on[0]} ${on[1]}H${tg[0]}V${tg[1]}`,C.ink,6,1.6);
+  h+=W(`M${out[0]} ${out[1]}H1470V350H1490`,C.ink,7,1.9)+W('M1490 272V438',C.ink,4,2.2);
+  return h;
+}
+const EL={esp:L(420,480,2.4),pca:L(1000,480,2.2)};
+function espWires(){const a=pin(EL,'esp','v33'),v=pin(EL,'pca','vcc'),vp=pin(EL,'pca','vph');
+  return W(`M${a[0]} ${a[1]}V700H${v[0]}V${v[1]}`,'#1A9E5A',6,.5)+W(`M${a[0]} ${a[1]}V770H${vp[0]}V${vp[1]}`,'#E5484D',6,1.1,'dash')+`<path class="dot" d="M842 752l36 36M878 752l-36 36" stroke="#E5484D" stroke-width="8" stroke-linecap="round" style="--d:1.4s"/>`}
+
+/* ---------- slides ---------- */
+const sections=[...document.querySelectorAll('.slide')];
+const ST={i:0,step:0,t0:0,pose:'stand',demoPose:'stand',walkUntil:0,timers:[]};
+const later=(ms,f)=>{const id=setTimeout(f,ms);ST.timers.push(id);return id};
+const every=(ms,f)=>{const id=setInterval(f,ms);ST.timers.push(id);return id};
+
+const JOINTS=[{n:'L2',ch:0,c:'br',j:'hip',p:'rear-left hip'},{n:'L1',ch:2,c:'fr',j:'hip',p:'front-left hip'},{n:'R2',ch:4,c:'bl',j:'hip',p:'rear-right hip'},{n:'R1',ch:6,c:'fl',j:'hip',p:'front-right hip'},{n:'L3',ch:8,c:'fr',j:'leg',p:'front-left leg'},{n:'L4',ch:10,c:'br',j:'leg',p:'rear-left leg'},{n:'R3',ch:12,c:'fl',j:'leg',p:'front-right leg'},{n:'R4',ch:14,c:'bl',j:'leg',p:'rear-right leg'}];
+const SCANPL=A(960,900,1.55);
+function scanPose(t){const ps={fl:[...STAND.fl],fr:[...STAND.fr],bl:[...STAND.bl],br:[...STAND.br]};const u=Math.max(0,t)/1.1,i=Math.floor(u)%8,fr=u%1,J=JOINTS[i],w=Math.sin(fr*Math.PI)*Math.sin(fr*Math.PI*6);if(J.j==='hip')ps[J.c][0]+=22*w;else ps[J.c][1]+=30*w;return{ps,i}}
+
+const CMDS=[['stand','normal','stand'],['say hello','wink','stand'],['face happy','happy','stand'],['walk 4','focused','walk'],['sense','curious','stand'],['face sad','sad','stand'],['say alarm','surprised','stand'],['rest','sleepy','rest'],['fold','sleepy','fold']];
+const POSES14=[['stand','normal'],['fold','sleepy'],['rest','normal'],['walk','focused']];
+
+const SL=[
+ {r:()=>rig(A(540,880,1.6),STAND),face:'normal'},
+ {r:()=>rig(A(1470,880,1.2),STAND),face:'happy'},
+ {r:t=>rig(A(1600,930,.95),POSE.wave(t),FOOT),face:'wink'},
+ {r:()=>explode(),face:'normal',stagger:520},
+ {r:()=>{const o=tray();for(let i=0;i<8;i++)o['s'+i]=L(190+(i%4)*130,i<4?330:480,1.35);o.pca=L(420,720,1.9);return o},face:'focused',tray:1},
+ {r:()=>({...tray(),esp:L(300,460,2.2),ctrl:L(600,700,1.75)}),face:'normal',tray:1},
+ {r:()=>({...tray(),oled:L(320,420,2.3,0,1,1),dht:L(700,440,2),bz0:L(180,720,1.9),bz1:L(310,720,1.9),bz2:L(440,720,1.9)}),face:'happy',tray:1,enter(){faceCycle()}},
+ {r:()=>({...tray(),battery:L(270,400,2),buck:L(660,400,2)}),face:'normal',tray:1,enter:drawVolt},
+ {r:()=>rig(A(1590,900,.95),STAND),face:'curious',stagger:420},
+ {r:()=>{const b=rig(A(400,960,1.2),STAND);return{...b,shell:{...b.shell,y:352},oled:{...b.oled,y:347.2},buck:L(250,505,.8),pca:L(400,505,.85),esp:L(545,505,.8),battery:L(400,640,.75)}},face:'happy',stagger:300},
+ {r:()=>({...fade(tray()),...WL}),face:'focused',enter(){later(800,()=>wires.innerHTML=wiring())}},
+ {r:t=>rig(SCANPL,scanPose(t-ST.t0).ps,FOOT),face:'focused',enter:buildScan,tick(t){const i=scanPose(t-ST.t0).i;if(i!==ST.si){ST.si=i;const J=JOINTS[i];document.querySelectorAll('.jl').forEach(e=>e.classList.toggle('on',e.dataset.n===J.n));document.getElementById('term12').innerHTML=`<span class="p">&gt;</span> ch ${J.ch}  <span class="r">→ ${J.n}, ${J.p}</span>`}}},
+ {r:t=>rig(A(480,900,1.3),POSE[ST.pose](t),ST.pose==='walk'?FOOT:undefined),face:'normal',enter:startTerm},
+ {r:t=>rig(A(560,900,1.45),POSE[POSES14[ST.step][0]](t),POSES14[ST.step][0]==='walk'?FOOT:undefined),face:'normal',steps:4,onStep:stepPoses},
+ {r:t=>rig(A(1660,1000,.75),POSE.sweep(t),FOOT),face:'focused',enter:drawTop},
+ {r:()=>({...rig(A(1690,1010,.42),STAND),...EL}),face:'sad',enter(){later(900,()=>wires.innerHTML=espWires())}},
+ {r:()=>rig(A(1730,236,.44),STAND),face:'sad'},
+ {r:()=>rig(A(1730,236,.44),STAND),face:'curious'},
+ {r:t=>{const u=Math.max(0,(t-ST.t0)/9);return rig(A(130+Math.min(1,u)*1560,640,.55),u<1?POSE.walk(t):STAND,FOOT)},face:'focused',enter(){later(9000,()=>face('surprised'))}},
+ {r:()=>rig(A(1560,900,1.05),STAND),face:'happy'},
+ {r:t=>rig(A(1360,900,1.45),POSE[ST.demoPose](t),ST.demoPose==='walk'?FOOT:undefined),face:'happy',enter(){ST.demoPose='stand';document.getElementById('out21').textContent=''}}
+];
+
+/* ---------- tween engine ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let DUR=RM?1:1150;
+const ease=k=>k<.5?4*k*k*k:1-(-2*k+2)**3/2;
+function retarget(stagger=0){const now=performance.now();ORDER.forEach((id,i)=>{const p=P[id];p.f={...p.c};p.t0=now;p.del=stagger?((i*7)%ORDER.length)/ORDER.length*stagger:0})}
+const KEYS=['x','y','r','s','o','e'];
+const wires=document.getElementById('wires'),trayline=document.getElementById('trayline');
+function frame(now){
+  const t=now/1000,sl=SL[ST.i];let tg;
+  try{tg=sl.r(t)}catch(e){tg={}}
+  for(const id of ORDER){
+    const p=P[id],g=tg[id];if(!g||!p.f)continue;
+    let k=(now-p.t0-p.del)/DUR;k=k<0?0:k>1?1:k;const e=ease(k),c=p.c;
+    for(const q of KEYS){const gv=g[q]??(q==='s'||q==='o'?1:0);c[q]=p.f[q]+(gv-p.f[q])*e}
+    const key=`translate(${c.x.toFixed(1)} ${c.y.toFixed(1)}) rotate(${c.r.toFixed(2)}) scale(${c.s.toFixed(3)})|${c.o.toFixed(2)}|${c.e.toFixed(2)}`;
+    if(key!==p.key){p.key=key;const [tr,op,ex]=key.split('|');p.el.setAttribute('transform',tr);p.el.setAttribute('opacity',op);p.ex.forEach(x=>x.setAttribute('opacity',ex))}
+  }
+  requestAnimationFrame(frame);
+  try{if(sl.tick)sl.tick(t)}catch(e){}
+}
+
+/* ---------- per-slide helpers ---------- */
+let fcTimer=0;
+function faceCycle(){const seq=['happy','normal','curious','wink','surprised','sleepy','sad','focused'];let i=0;every(2200,()=>{if(Date.now()<fcTimer)return;i=(i+1)%seq.length;face(seq[i])})}
+function drawVolt(){
+  const s=document.getElementById('volt');if(s.dataset.ok)return;s.dataset.ok=1;
+  const X=v=>30+(v-5)/3.6*740;let h='';
+  for(let v=5;v<=8.51;v+=.5)h+=`<path d="M${X(v)} 280v10" stroke="#5B6068" stroke-width="2"/><text class="m" x="${X(v)}" y="314" text-anchor="middle">${v.toFixed(1)} V</text>`;
+  h+=`<path d="M30 280H770" stroke="#C9C6BC" stroke-width="2"/>`;
+  h+=`<text x="30" y="30">Battery pack (2 cells)</text><rect x="${X(6)}" y="44" width="${X(6.6)-X(6)}" height="34" fill="#FDE7E7"/><rect x="${X(6.6)}" y="44" width="${X(7)-X(6.6)}" height="34" fill="#FFE9C2"/><rect x="${X(7)}" y="44" width="${X(8.4)-X(7)}" height="34" fill="#FFC629"/><rect x="${X(6)}" y="44" width="${X(8.4)-X(6)}" height="34" fill="none" stroke="#17181B" stroke-width="2.5"/>`;
+  [[8.4,'8.4 full'],[7.4,'7.4 nominal'],[6.6,'6.6 charge'],[6,'6.0 min']].forEach(([v,n])=>h+=`<path d="M${X(v)} 40v42" stroke="#17181B" stroke-width="2.5"/><text class="m" x="${v===6?X(v)-8:X(v)}" y="${v===6?66:104}" text-anchor="${v===6?'end':'middle'}">${n}</text>`);
+  h+=`<path d="M${X(7)} 82V132" stroke="#E5484D" stroke-width="2.5" stroke-dasharray="5 4"/><text x="${X(7)+8}" y="132" fill="#B42318">≈7.0 V: below this the 5.5 V output sags</text>`;
+  h+=`<text x="30" y="178">Servo rail</text><rect x="${X(5)}" y="192" width="${X(5.5)-X(5)}" height="34" fill="#FFF4CC" stroke="#17181B" stroke-width="2.5"/><path d="M${X(6)} 184v52" stroke="#E5484D" stroke-width="4"/><text class="m" x="${X(5)}" y="250">5.5 V from buck</text><text x="${X(6)+10}" y="216" fill="#B42318">6.0 V: MG90S max</text>`;
+  s.innerHTML=h;
+}
+function drawTop(){
+  const s=document.getElementById('tv');if(s.dataset.ok)return;s.dataset.ok=1;
+  const dia=(cx,ang,lab,sub)=>{let h=`<rect x="${cx-62}" y="105" width="124" height="90" rx="14" fill="#FFF4CC" stroke="#17181B" stroke-width="3"/>`;
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([sx,sy])=>{const px=cx+sx*62,py=150+sy*45,a=ang*D,dx=sx*Math.cos(a)*0+(ang===45?sx*Math.SQRT1_2:0),dy=ang===45?sy*Math.SQRT1_2:sy;const ex=px+(ang===45?sx*Math.SQRT1_2:0)*72,ey=py+(ang===45?sy*Math.SQRT1_2:sy)*72;
+      h+=`<path d="M${px} ${py}L${ex} ${ey}" stroke="#17181B" stroke-width="20" stroke-linecap="round"/><path d="M${px} ${py}L${ex} ${ey}" stroke="#FFC629" stroke-width="13" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="9" fill="#E9A800" stroke="#17181B" stroke-width="3"/>`});
+    return h+`<text x="${cx}" y="300">${lab}</text><text class="m" x="${cx}" y="322">${sub}</text><text class="m" x="${cx}" y="155">front ↑</text>`};
+  s.innerHTML=dia(150,45,'stand','hips at 45° diagonals')+dia(460,90,'fold','hips parallel to body');
+}
+function buildScan(){
+  ST.si=-1;const o=rig(SCANPL,STAND,FOOT);
+  const pt=(c,j)=>{if(j==='hip'){const h=o['hip_'+c],q=LG[c];return[h.x+q.sg*40*h.s,h.y]}const l=o['leg_'+c],r=l.r*D,len=.6*158*l.s;return[l.x-Math.sin(r)*len,l.y+Math.cos(r)*len]};
+  const rows={hip_b:390,hip_f:510,leg_b:670,leg_f:810};
+  let lines='',boxes='';
+  JOINTS.forEach(J=>{const left=J.n[0]==='R',y=rows[J.j+'_'+J.c[0]],[px,py]=pt(J.c,J.j),bx=left?520:1400;
+    lines+=`<path d="M${bx} ${y}L${px.toFixed(1)} ${py.toFixed(1)}" stroke="#17181B" stroke-width="2.5"/><circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="#FFC629" stroke="#17181B" stroke-width="3"/>`;
+    boxes+=`<div class="jl in" data-n="${J.n}" style="--d:${3+JOINTS.indexOf(J)*.3};left:${left?220:1400}px;top:${y-34}px"><span class="c">ch ${J.ch}</span><b>${J.n}</b><span>${J.p}</span></div>`});
+  document.getElementById('lead12').innerHTML=lines;
+  const jl=document.getElementById('jls');if(!jl.dataset.ok){jl.dataset.ok=1;jl.innerHTML=boxes}
+}
+function startTerm(){
+  const tm=document.getElementById('term13');let i=0,lines=[];
+  const step=()=>{const [cmd,fx,ps]=CMDS[i%CMDS.length];lines.push(`<div><span class="p">&gt;</span> ${cmd}</div>`);if(lines.length>5)lines.shift();tm.innerHTML=lines.join('');face(fx);if(ps!==ST.pose){ST.pose=ps;retarget(0)}i++};
+  ST.pose='stand';step();every(1900,step);
+}
+function stepPoses(){const s=sections[13];s.querySelectorAll('.pd').forEach((e,i)=>e.classList.toggle('on',i===ST.step));s.querySelectorAll('[data-pose]').forEach((e,i)=>e.classList.toggle('on',i===ST.step));face(POSES14[ST.step][1]);retarget(60)}
+
+/* ---------- navigation ---------- */
+const bar=document.getElementById('bar'),count=document.getElementById('count');
+function go(n,step=0,force){
+  n=Math.max(0,Math.min(SL.length-1,n));if(n===ST.i&&!force&&step===ST.step)return;
+  const changed=n!==ST.i||force;
+  if(changed){ST.timers.forEach(id=>{clearTimeout(id);clearInterval(id)});ST.timers=[];wires.innerHTML='';
+    sections.forEach((s,i)=>s.classList.toggle('on',i===n));ST.i=n;ST.t0=performance.now()/1000;}
+  ST.step=step;const sl=SL[n];
+  if(changed){face(sl.face);trayline.setAttribute('opacity',sl.tray?1:0);retarget(sl.stagger??180);sl.enter&&sl.enter();}
+  if(sl.onStep)sl.onStep();
+  bar.style.width=((n+1)/SL.length*100)+'%';count.textContent=`${n+1} / ${SL.length}`;
+  try{history.replaceState(null,'','#slide-'+(n+1))}catch(e){}
+}
+const next=()=>{const sl=SL[ST.i];if(sl.steps&&ST.step<sl.steps-1)go(ST.i,ST.step+1);else go(ST.i+1)};
+const prev=()=>{const sl=SL[ST.i];if(sl.steps&&ST.step>0)go(ST.i,ST.step-1);else{const p=SL[ST.i-1];go(ST.i-1,p&&p.steps?p.steps-1:0)}};
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='Home')go(0);else if(e.key==='End')go(SL.length-1);else if(e.key==='f')document.getElementById('fs').click()});
+const view=document.getElementById('view');let sx=null;
+view.addEventListener('pointerdown',e=>{sx=e.clientX});
+view.addEventListener('pointerup',e=>{if(e.target.closest('button,a'))return;const dx=e.clientX-(sx??e.clientX);if(Math.abs(dx)>50){dx<0?next():prev()}else next();sx=null});
+
+/* slide buttons */
+document.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.say;play(n);face(SAYFACE[n]);fcTimer=Date.now()+3000}));
+document.querySelector('[data-act=sense]').addEventListener('click',()=>{face('curious');fcTimer=Date.now()+3000;const o=document.getElementById('out7');o.textContent='> sense: temperature and humidity go to the Serial Monitor. Breathe on the sensor to see humidity rise.'});
+document.querySelectorAll('[data-pose]').forEach(b=>b.addEventListener('click',()=>go(13,+b.dataset.pose)));
+const out21=document.getElementById('out21');
+const DEMO={hello:()=>{play('hello');face('wink');out21.textContent='> say hello'},stand:()=>{ST.demoPose='stand';retarget(0);face('normal');out21.textContent='> stand'},sense:()=>{face('curious');out21.textContent='> sense: prints temperature and humidity; breathe on the DHT to raise humidity'},walk:()=>{ST.demoPose='walk';retarget(0);face('focused');out21.textContent='> walk 6';const id=later(4300,()=>{ST.demoPose='stand';retarget(0);face('normal')})},happy:()=>{play('happy');face('happy');out21.textContent='> say happy'},rest:()=>{ST.demoPose='rest';retarget(0);face('sleepy');out21.textContent='> rest'}};
+document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.demo;if(k==='all'){const seq=['hello','stand','sense','walk','happy','rest'],gap=[0,1600,3200,5600,10600,12600];seq.forEach((s,i)=>later(gap[i],DEMO[s]))}else DEMO[k]()}));
+
+/* stage fit */
+const stage=document.getElementById('stage');
+function fit(){const w=view.clientWidth,h=view.clientHeight,k=Math.min(w/1920,h/1080);stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`}
+new ResizeObserver(fit).observe(view);fit();
+
+const m=location.hash.match(/slide-(\d+)/);
+ST.i=-1;go(m?+m[1]-1:0,0,true);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
