@@ -115,7 +115,7 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 .theme{position:absolute;left:128px;top:812px;width:960px;font-size:27px;line-height:1.4;color:#2A2D32;margin:0}
 </style>
 <h2 class="in">Theme: Project Hail Mary</h2>
-<div class="clip in" style="--d:1" id="clipbox"><video id="clip" src="rocky-clip.mp4" controls playsinline preload="metadata"></video><div class="ph"><b>Movie scene goes here</b><span>Add a video file named rocky-clip.mp4 next to index.html and it plays in this box.</span></div></div>
+<div class="clip in" style="--d:1" id="clipbox"><video id="clip" src="rocky-clip.mp4?v=2" controls playsinline preload="auto"></video><div class="ph"><b>Movie scene goes here</b><span>Add a video file named rocky-clip.mp4 next to index.html and it plays in this box.</span></div></div>
 <p class="theme in" style="--d:2">Our robot is named after <b>Rocky</b>, who talks in musical chords. Like him, it speaks in chords from three buzzers and shows its mood with animated eyes.</p>
 </section>
 
@@ -766,7 +766,7 @@ document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',(
 
 /* video slot */
 const clip=document.getElementById('clip'),clipbox=document.getElementById('clipbox');
-const noClip=()=>clipbox.classList.add('empty');
+const noClip=()=>{};
 clip.addEventListener('error',noClip);
 clip.addEventListener('loadedmetadata',()=>clipbox.classList.remove('empty'));
 if(clip.error)noClip();
