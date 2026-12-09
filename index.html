@@ -768,7 +768,8 @@ document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',(
 const clip=document.getElementById('clip'),clipbox=document.getElementById('clipbox');
 const noClip=()=>clipbox.classList.add('empty');
 clip.addEventListener('error',noClip);
-if(clip.error||clip.networkState===3)noClip();
+clip.addEventListener('loadedmetadata',()=>clipbox.classList.remove('empty'));
+if(clip.error)noClip();
 /* stage fit */
 const stage=document.getElementById('stage');
 function fit(){const w=view.clientWidth,h=view.clientHeight,k=Math.min(w/1920,h/1080);stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`}
