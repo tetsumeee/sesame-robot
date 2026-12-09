@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rocky Robot Presentation</title>
-<meta name="claude:search" content="An animated slide presentation about a small four-legged walking robot built from off-the-shelf parts. A yellow robot drawing on a white page moves between slides: it comes apart into labelled parts, lifts its shell for the design slide, shows its wiring, changes poses and walks. Page through with the arrow keys or buttons; some slides have buttons that play chord sounds and run the demo.">
+<meta name="claude:search" content="An animated slide presentation about a small four-legged walking robot built from off-the-shelf parts. A yellow robot drawing on a white page moves between slides: it comes apart into labelled parts, lifts its planned enclosure, shows its wiring, changes poses and walks. Page through with the arrow keys or buttons; a theme slide has a video box, and the last slide has buttons that play chord sounds and run a demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -96,20 +96,27 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 </style>
 <div class="t1">
 <h1 class="in" style="--d:0">Rocky</h1>
-<p class="lead in" style="--d:1">A Sesame-based quadruped robot built from cheap, off-the-shelf parts, with an animated face, a chord voice and a climate sensor.</p>
+<p class="lead in" style="--d:1">A small four-legged walking robot built from cheap, off-the-shelf parts, with an animated face, a chord voice and a climate sensor.</p>
 <p class="meta in" style="--d:2"><b>Team 9:</b> Tamang Suraj, Teshaboev Umidillo, Suyunov Sardor<br>Sensor Engineering, Prof. Gyutae Kim<br>Inha University</p>
 </div>
 <p class="hint in" style="--d:4">Press → or click to begin</p>
 </section>
 
-<!-- 2 · Overview -->
+<!-- 2 · Theme -->
 <section class="slide" data-n="2">
-<h2 class="in">From Sesame to Rocky</h2>
-<div class="col" style="left:128px;width:860px;top:250px">
-<div class="in" style="--d:1"><h3>Goal</h3><p>Build a small four-legged walking robot from Dorian Todd's open-source <b>Sesame robot</b> (Apache-2.0), using cheap modules instead of the original custom PCBs, then add sensors, a screen and sound.</p></div>
-<div class="in" style="--d:2"><h3>Theme</h3><p>The robot "talks" in musical chords and shows animated eyes, inspired by <b>Rocky</b> from <i>Project Hail Mary</i>.</p></div>
-<div class="in" style="--d:3"><h3>Why Sesame</h3><p>Small, well documented, eight servos and ready-made walking gaits. Its custom PCBs were too slow and expensive to order within one semester.</p></div>
-</div>
+<style>
+.clip{position:absolute;left:128px;top:240px;width:960px;height:540px;border-radius:20px;overflow:hidden;background:#15171A;pointer-events:auto}
+.clip video{width:100%;height:100%;display:block;object-fit:contain;background:#15171A}
+.clip .ph{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#E8EAED;text-align:center;padding:40px;border:3px dashed #5B6068;border-radius:20px}
+.clip.empty .ph{display:flex}
+.clip.empty video{display:none}
+.ph b{font-size:34px}
+.ph span{font-size:22px;color:#AEB4BC;max-width:620px}
+.theme{position:absolute;left:128px;top:812px;width:960px;font-size:27px;line-height:1.4;color:#2A2D32;margin:0}
+</style>
+<h2 class="in">Theme: Project Hail Mary</h2>
+<div class="clip in" style="--d:1" id="clipbox"><video id="clip" src="rocky-clip.mp4" controls playsinline preload="metadata"></video><div class="ph"><b>Movie scene goes here</b><span>Add a video file named rocky-clip.mp4 next to index.html and it plays in this box.</span></div></div>
+<p class="theme in" style="--d:2">Our robot is named after <b>Rocky</b>, who talks in musical chords. Like him, it speaks in chords from three buzzers and shows its mood with animated eyes.</p>
 </section>
 
 <!-- 3 · Team -->
@@ -137,20 +144,20 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 .sum4{position:absolute;left:900px;top:840px;width:900px;font-size:24px;line-height:1.4;color:#2A2D32;border-top:2px solid var(--line);padding-top:18px}
 </style>
 <h2 class="in">What it's made of</h2>
-<div class="tag in" style="--d:2;left:300px;top:478px"><b>Cover shell</b><span>PLA, original Sesame style</span></div>
+<div class="tag in" style="--d:2;left:300px;top:478px"><b>Cover shell</b><span>3D-printed PLA</span></div>
 <div class="tag in" style="--d:3;left:640px;top:512px"><b>Legs ×4</b><span>printed, PLA</span></div>
 <div class="tag in" style="--d:3;left:858px;top:512px;width:220px;margin-left:-110px"><b>Hip joints ×4</b><span>hold the leg servos</span></div>
 <div class="tag in" style="--d:4;left:1172px;top:522px"><b>MG90S servo ×8</b><span>metal gear, +2 spares</span></div>
 <div class="tag in" style="--d:4;left:1620px;top:470px"><b>PCA9685</b><span>16-ch PWM driver, I²C</span></div>
-<div class="tag in" style="--d:5;left:300px;top:700px"><b>Frame</b><span>original Sesame, PLA</span></div>
+<div class="tag in" style="--d:5;left:300px;top:700px"><b>Frame</b><span>3D-printed, battery cavity</span></div>
 <div class="tag in" style="--d:5;left:640px;top:735px;width:260px;margin-left:-130px"><b>1.3″ SH1106 OLED</b><span>128×64, the eyes</span></div>
-<div class="tag in" style="--d:6;left:990px;top:775px;width:250px;margin-left:-125px"><b>Arduino Uno R3</b><span>current controller</span></div>
-<div class="tag in" style="--d:6;left:1255px;top:745px;width:230px;margin-left:-115px"><b>ESP32 DevKit</b><span>first controller</span></div>
+<div class="tag in" style="--d:6;left:990px;top:775px;width:250px;margin-left:-125px"><b>Arduino Uno R3</b><span>main controller</span></div>
+<div class="tag in" style="--d:6;left:1255px;top:745px;width:230px;margin-left:-115px"><b>ESP32 DevKit</b><span>home practice board</span></div>
 <div class="tag in" style="--d:6;left:1500px;top:745px;width:230px;margin-left:-115px"><b>XL4015 buck</b><span>5 A, set to 5.5 V</span></div>
 <div class="tag in" style="--d:7;left:1735px;top:760px;width:220px;margin-left:-110px"><b>DHT11/22</b><span>temp + humidity</span></div>
 <div class="tag in" style="--d:7;left:300px;top:902px"><b>2× 10440 Li-ion</b><span>7.4 V, fits the frame</span></div>
 <div class="tag in" style="--d:7;left:650px;top:898px"><b>Piezo buzzer ×3</b><span>chord voice</span></div>
-<p class="sum4 in" style="--d:8">The frame, legs and shell come from the original Sesame design. Every electronic part is a cheap, off-the-shelf module instead of a custom PCB.</p>
+<p class="sum4 in" style="--d:8">3D-printed frame, legs and shell, adapted from the open-source Sesame quadruped. Every electronic part is a cheap, off-the-shelf module.</p>
 </section>
 
 <!-- 5 · Servos + driver -->
@@ -187,22 +194,14 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 
 <!-- 6 · Controller -->
 <section class="slide" data-n="6">
-<style>
-.x6{position:absolute;left:160px;top:380px;width:280px;height:170px}
-.x6::before,.x6::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:12px;margin-top:-6px;background:var(--red);border-radius:6px;transform:rotate(28deg)}
-.x6::after{transform:rotate(-28deg)}
-.arrow6{position:absolute;left:400px;top:560px;width:120px;height:80px}
-</style>
-<h2 class="in">The brain: ESP32, then Uno</h2>
-<div class="x6 in" style="--d:3"></div>
-<div class="pill in" style="--d:3;left:170px;top:300px;background:var(--red)">ESP32: damaged Dec 7</div>
-<svg class="arrow6 in" style="--d:4" viewBox="0 0 120 80" aria-hidden="true"><path d="M8 10C40 10 70 26 92 60" fill="none" stroke="#17181B" stroke-width="5" stroke-linecap="round"/><path d="M76 58l18 6 2-19" fill="none" stroke="#17181B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="pill in" style="--d:5;left:470px;top:840px">Arduino Uno R3: current</div>
+<h2 class="in">The brain: Arduino Uno R3</h2>
+<div class="pill in" style="--d:3;left:300px;top:262px">Main controller, in class</div>
+<div class="pill in" style="--d:4;left:296px;top:846px;background:#fff;color:var(--ink);border:2px solid var(--ink)">ESP32: practice board at home</div>
 <div class="col" style="left:1000px;top:270px;width:800px">
-<div class="in" style="--d:1"><h3>First: ESP32 DevKit</h3><p>Three PWM channels play true 3-note chords. It was destroyed by a wiring mistake (more on that later).</p></div>
-<div class="in" style="--d:2"><h3>Now: Arduino Uno R3 clone</h3><p>Ported with a few tricks to fit 2 KB of RAM:</p></div>
-<div class="in" style="--d:3"><p style="margin:-14px 0 28px">Page-buffer OLED mode: 128 B instead of 1 KB.<br>No <code>String</code> class; text kept in flash with <code>F()</code>.<br>Serial at 9600 baud: the clone was unreliable at 115200.</p></div>
-<div class="in" style="--d:4"><h3>Sound on AVR</h3><p>The Uno plays one tone at a time, so chords become fast arpeggios across the three buzzers.</p></div>
+<div class="in" style="--d:1"><h3>Main: Arduino Uno R3</h3><p>The board we had in class. It runs walking, eyes, sound and the sensor, with a few tricks to fit in 2 KB of RAM:</p></div>
+<div class="in" style="--d:2"><p style="margin:-14px 0 28px">Page-buffer OLED mode: 128 B instead of 1 KB.<br>No <code>String</code> class; text kept in flash with <code>F()</code>.<br>Serial at 9600 baud for reliable output.</p></div>
+<div class="in" style="--d:3"><h3>Practice: ESP32 DevKit</h3><p>Used at home to keep working between classes. Its three PWM channels can play true 3-note chords.</p></div>
+<div class="in" style="--d:4"><h3>Sound on the Uno</h3><p>One tone at a time, so chords become fast arpeggios across the three buzzers.</p></div>
 </div>
 </section>
 
@@ -242,9 +241,10 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 <div class="tag in" style="--d:3;left:660px;top:478px"><b>XL4015 buck</b><span>5 A, output ~5.5 V</span></div>
 <svg class="volt in" style="--d:5" id="volt" viewBox="0 0 800 330" aria-label="Voltage scale from 5 to 8.5 volts"></svg>
 <div class="col" style="left:1000px;top:270px;width:800px">
-<div class="in" style="--d:1"><h3>Battery inside the frame</h3><p>The original battery cavity measures about 52 × 26 × 12.5 mm. Two 10440 cells in an AAA×2 holder fit it and keep the weight low. A 2×18650 pack was too big and heavy.</p></div>
-<div class="in" style="--d:2"><h3>Buck converter for the servos</h3><p>The XL4015 replaced a damaged LM2596, which was only good for about 2 A: borderline for eight servos.</p></div>
-<div class="in" style="--d:3"><h3>Rules we learned</h3><p>A buck needs input ≈ output + 1.5 V, so a low battery makes servo voltage sag. Charge below ~6.6 V; never go under 3.0 V per cell.</p></div>
+<div class="in" style="--d:1"><h3>A cavity made for small cells</h3><p>The frame has a hole sized for two 10440 cells (AAA size, 3.7 V each, 7.4 V in series), so the battery sits low inside the body.</p></div>
+<div class="in" style="--d:2"><h3>Bigger cells on the bench</h3><p>While developing we ran on bigger batteries, so we could test for longer without recharging all the time.</p></div>
+<div class="in" style="--d:3"><h3>Buck converter for the servos</h3><p>The XL4015 (5 A) replaced an LM2596, which was only good for about 2 A: borderline for eight servos.</p></div>
+<div class="in" style="--d:4"><h3>Rules we learned</h3><p>A buck needs input ≈ output + 1.5 V, so a low battery makes servo voltage sag. Charge below ~6.6 V.</p></div>
 </div>
 </section>
 
@@ -263,39 +263,41 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 <div class="card in" style="--d:2"><span class="v">dropped</span><h3>MQ-135 gas sensor</h3><p>Heater draws ~150 mA and gets hot, outputs up to 5 V (needs a divider), and needs long warm-up and calibration.</p></div>
 <div class="card in" style="--d:3"><span class="v c">considered</span><h3>ENS160 + AHT21</h3><p>A digital air-quality board, looked at as a low-power alternative.</p></div>
 <div class="card in" style="--d:4"><span class="v">not used</span><h3>HC-SR04, MPU6050</h3><p>Ultrasonic "eyes" and IMU mounts were designed into a cover, but left out in the end.</p></div>
-<div class="card in" style="--d:5"><span class="v r">replaced</span><h3>2× 18650 pack</h3><p>Too big and heavy for the original frame. Switched to 10440 cells that fit the stock cavity.</p></div>
+<div class="card in" style="--d:5"><span class="v c">bench only</span><h3>Bigger battery pack</h3><p>Used during development for longer runtime. Too big for the frame, so the robot itself takes 10440 cells.</p></div>
 <div class="card in" style="--d:6"><span class="v r">replaced</span><h3>LM2596 buck</h3><p>About 2 A realistic, borderline for 8 servos. Replaced by the XL4015 (5 A).</p></div>
 <div class="card in" style="--d:7"><span class="v">dropped</span><h3>SS-12D00 switch</h3><p>Rated only 0.5 A: too weak for servo current.</p></div>
 </div>
 </section>
 
-<!-- 10 · 3D design -->
+<!-- 10 · Body design -->
 <section class="slide" data-n="10">
 <style>
 .it{list-style:none;margin:0;padding:0;counter-reset:it}
-.it li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;font-size:22px;line-height:1.36;margin-bottom:16px;color:#2A2D32}
-.it li::before{counter-increment:it;content:counter(it);width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 20px Archivo,system-ui,sans-serif}
-.it li.fin::before{background:var(--y)}
+.it li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start;font-size:23px;line-height:1.36;margin-bottom:18px;color:#2A2D32}
+.it li::before{counter-increment:it;content:counter(it);width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:#F1EFE8;display:grid;place-items:center;font:800 20px Archivo,system-ui,sans-serif}
+.it li.now::before{background:var(--y)}
+.it li.next::before{background:#fff;border-style:dashed}
 .it b{color:var(--ink)}
+.it em{font-style:normal;font:700 17px Archivo,system-ui,sans-serif;border-radius:999px;padding:2px 12px;margin-left:8px;white-space:nowrap;background:var(--ink);color:#fff}
+.it .next em{background:#fff;color:var(--ink);border:2px dashed var(--ink)}
 .st{position:absolute;left:740px;width:250px;font-size:20px;line-height:1.32;color:#2A2D32}
 .st b{display:block;font-size:22px;color:var(--ink)}
 </style>
-<h2 class="in">Six covers to get here</h2>
-<p class="sub in" style="--d:1">Parametric OpenSCAD models, measured against the original Sesame parts.</p>
+<h2 class="in">Body design: almost there</h2>
+<p class="sub in" style="--d:1">Parametric OpenSCAD models. The robot works; the last step is a clean enclosure.</p>
 <svg class="ov in" style="--d:3" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M240 430V712M560 430V712" stroke="#C9C6BC" stroke-width="2.5" stroke-dasharray="8 9"/></svg>
-<div class="st in" style="--d:3;top:318px"><b>Enclosed shell</b>Chamfered, face window for the OLED, roof switch, vents</div>
-<div class="st in" style="--d:4;top:470px"><b>Electronics deck</b>Raised ESP32 bed, PCA9685 and buck inside</div>
-<div class="st in" style="--d:5;top:606px"><b>Battery</b>2× 10440 drops into the frame cavity</div>
-<div class="st in" style="--d:6;top:730px"><b>Original frame</b>Hips need ~17.4 mm of clearance above it</div>
-<div class="col" style="left:1040px;top:300px;width:770px">
-<p class="in" style="--d:1;font-size:22px;margin:0 0 22px;color:var(--mute)">Kept compatible: cover screw holes, servo pockets, 27.8 mm servo tab spacing.</p>
+<div class="st in" style="--d:3;top:318px"><b>Planned enclosure</b>Face window for the OLED, roof switch, vents</div>
+<div class="st in" style="--d:4;top:470px"><b>Electronics</b>Controller, PCA9685 and buck converter</div>
+<div class="st in" style="--d:5;top:606px"><b>Battery</b>2× 10440 in the frame cavity</div>
+<div class="st in" style="--d:6;top:730px"><b>Frame and legs</b>Hips need ~17.4 mm of clearance above the frame</div>
+<div class="col" style="left:1040px;top:290px;width:770px">
 <ol class="it">
-<li class="in" style="--d:2"><span><b>Tall Uno + PCA9685 head cover.</b> Worked, but top-heavy.</span></li>
-<li class="in" style="--d:3"><span><b>Widened frame, 108 × 97 × 23 mm.</b> Electronics inside, battery deck on top.</span></li>
-<li class="in" style="--d:4"><span><b>ESP32 two-level backpack.</b> Battery slides out of the lower deck.</span></li>
-<li class="in" style="--d:5"><span><b>Battery moved into the frame.</b> The ~52 × 26 × 12.5 mm cavity keeps weight lowest.</span></li>
-<li class="in" style="--d:6"><span><b>Single-level open cover,</b> with or without sensor mounts.</span></li>
-<li class="fin in" style="--d:7"><span><b>Final: enclosed cover in the original style.</b> Body prints upright with tree supports; the shell prints upside down.</span></li>
+<li class="in" style="--d:2"><span><b>Tall head cover.</b> Worked, but top-heavy.</span></li>
+<li class="in" style="--d:3"><span><b>Widened frame, 108 × 97 × 23 mm,</b> with the electronics inside.</span></li>
+<li class="in" style="--d:4"><span><b>Two-level backpack:</b> battery deck below, electronics above.</span></li>
+<li class="in" style="--d:5"><span><b>Battery cavity in the frame</b> (~52 × 26 × 12.5 mm) keeps the weight low.</span></li>
+<li class="now in" style="--d:6"><span><b>Open cover: the current build.</b> Every part works. <em>we are here</em></span></li>
+<li class="next in" style="--d:7"><span><b>Enclosed cover</b> with the OLED in a face window and the wiring tidied inside. <em>to finish</em></span></li>
 </ol>
 </div>
 </section>
@@ -358,7 +360,7 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 <h2 class="in">One sketch runs everything</h2>
 <div class="col" style="left:960px;top:260px;width:850px">
 <ul class="feat">
-<li class="in" style="--d:1">Poses and walking gait ported from the original Sesame firmware</li>
+<li class="in" style="--d:1">Stand, fold, rest and walk poses, with a diagonal-pair walking gait</li>
 <li class="in" style="--d:2">Smooth motion: servos glide to targets, with small gaps to cut current spikes</li>
 <li class="in" style="--d:3">Calibration built in: <code>scan</code>, <code>ch N</code>, <code>sweep</code>, per-servo <code>trim</code>, and <code>trims</code> prints a line to paste into the code</li>
 <li class="in" style="--d:4">Every command triggers its own eyes and chord</li>
@@ -385,38 +387,14 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 <div class="tabs in" style="--d:1"><button class="btn" data-pose="0">stand</button><button class="btn" data-pose="1">fold</button><button class="btn" data-pose="2">rest</button><button class="btn" data-pose="3">walk</button></div>
 <div class="in" style="--d:2">
 <div class="pd"><h3>stand</h3><p>Hips at a 45° diagonal (R1 135, R2 45, L1 45, L2 135), legs pointing down (R4 0, R3 180, L3 0, L4 180).</p></div>
-<div class="pd"><h3>fold</h3><p>Every servo at 90°, hips parallel to the body. This is the original Sesame "rest".</p></div>
+<div class="pd"><h3>fold</h3><p>Every servo at 90°, hips parallel to the body.</p></div>
 <div class="pd"><h3>rest (custom)</h3><p>Hips sticking out sideways. Current values: <code>{180, 60, 60, 120, 50, 90, 90, 90}</code></p></div>
-<div class="pd"><h3>walk</h3><p>The original gait: left hips move together against the right hips, while legs lift in diagonal pairs (R3 + L4, then L3 + R4) for stability.</p></div>
+<div class="pd"><h3>walk</h3><p>Left hips move together against the right hips, while legs lift in diagonal pairs (R3 + L4, then L3 + R4) for stability.</p></div>
 </div>
 <p class="note14 in" style="--d:3">Press → to step through. Front view; the drawing simplifies hip rotation.</p>
 </div>
 </section>
 
-<!-- 15 · Calibration -->
-<section class="slide" data-n="15">
-<style>
-.cal{list-style:none;margin:0;padding:0;counter-reset:c}
-.cal li{display:grid;grid-template-columns:56px 1fr;gap:16px;font-size:24px;line-height:1.38;margin-bottom:20px;color:#2A2D32}
-.cal li::before{counter-increment:c;content:counter(c);width:46px;height:46px;border-radius:50%;background:var(--y);border:2px solid var(--ink);display:grid;place-items:center;font:800 21px Archivo,system-ui,sans-serif}
-.tv{position:absolute;left:1180px;top:270px;width:620px;height:330px}
-.tv text{font:700 20px Archivo,system-ui,sans-serif;fill:#17181B;text-anchor:middle}
-.tv .m{font-weight:500;font-size:17px;fill:#5B6068}
-.never{position:absolute;left:1180px;top:640px;width:330px;font-size:20px;line-height:1.35;background:#FDECEC;border:2px solid var(--red);border-radius:14px;padding:12px 16px}
-</style>
-<h2 class="in">Calibration routine</h2>
-<div class="col" style="left:128px;top:270px;width:960px">
-<ol class="cal">
-<li class="in" style="--d:1"><span><code>scan</code> to map which joint sits on which channel, then set <code>CH[]</code>.</span></li>
-<li class="in" style="--d:2"><span><code>stand</code>, then press each hip joint on at a 45° diagonal with legs pointing down. Check with <code>fold</code>: hips should be parallel.</span></li>
-<li class="in" style="--d:3"><span>Never twist an attached joint by hand. Pull it off the spline and re-seat it (one spline step is ~10–15°).</span></li>
-<li class="in" style="--d:4"><span>Fine-tune small errors with <code>trim</code>, print them with <code>trims</code>, paste into the code, upload, save.</span></li>
-<li class="in" style="--d:5"><span><code>walk</code> test. Try <code>smooth 0</code> / <code>speed 120</code> for snappier steps, on a grippy surface with wires not dragging.</span></li>
-</ol>
-</div>
-<svg class="tv in" style="--d:3" id="tv" viewBox="0 0 620 330" aria-label="Top view: in stand the hips sit at 45 degree diagonals; in fold they lie parallel to the body"></svg>
-<div class="never in" style="--d:6"><b>Spline steps are coarse.</b> Use re-seating for big errors and <code>trim</code> only for small ones.</div>
-</section>
 
 <!-- 16 · ESP32 incident -->
 <section class="slide" data-n="16">
@@ -438,8 +416,8 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 <div class="wlab in" style="--d:8;left:330px;top:790px;color:#B42318">What happened: 3V3 → V+ (5.5 V servo rail)</div>
 <div class="err in" style="--d:9">invalid header: 0xffffffff  ·  COM errors</div>
 <div class="col" style="left:1280px;top:270px;width:520px">
-<p class="in" style="--d:2">On Dec 7 the ESP32's 3V3 pin was wired to the PCA9685's <b>V+</b> instead of <b>VCC</b>.</p>
-<p class="in" style="--d:3">5.5 V back-fed into the 3.3 V line and damaged the flash chip. We switched to the Uno to keep going.</p>
+<p class="in" style="--d:2">On Dec 7 the practice ESP32's 3V3 pin was wired to the PCA9685's <b>V+</b> instead of <b>VCC</b>.</p>
+<p class="in" style="--d:3">5.5 V back-fed into the 3.3 V line and damaged the flash chip. The Uno, our main board, kept the project going.</p>
 </div>
 <div class="lesson in" style="--d:5"><b>Lesson</b>V+ is servo power. VCC is chip logic power. Never connect a logic supply to V+, and measure a wire before connecting a board.</div>
 </section>
@@ -461,9 +439,9 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 <div class="card in" style="--d:4"><h3>Melted battery holder</h3><p><b>Fix:</b> tin parts separately, join in 1–2 s, keep the tip clean; buy pre-wired holders.</p></div>
 <div class="card in" style="--d:5"><h3>Wires snapping off the PCA9685</h3><p><b>Fix:</b> screw terminal for power, pin headers with jumpers, strain relief.</p></div>
 <div class="card in" style="--d:6"><h3>Servos jitter at power-on</h3><p><b>Fix:</b> power the controller first, then the battery, or both together.</p></div>
-<div class="card in" style="--d:7"><h3>Garbled Serial on the Uno clone</h3><p><b>Fix:</b> 9600 baud instead of 115200.</p></div>
+<div class="card in" style="--d:7"><h3>Garbled Serial on the Uno</h3><p><b>Fix:</b> 9600 baud instead of 115200.</p></div>
 <div class="card in" style="--d:8"><h3>Weak walk, R1 and L2 barely swing</h3><p><b>Fix:</b> re-seat joints at 45° in <code>stand</code>, check binding, charge the battery (empty below 6.4 V).</p></div>
-<div class="card in" style="--d:9"><h3>Screws too short for the servo shaft</h3><p><b>Fix:</b> M2.5 × 5 mm machine screws, as in the original Sesame BOM.</p></div>
+<div class="card in" style="--d:9"><h3>Screws too short for the servo shaft</h3><p><b>Fix:</b> M2.5 × 5 mm machine screws.</p></div>
 </div>
 </section>
 
@@ -484,89 +462,33 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 <div class="card in" style="--d:3"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M10 70H60V30H80V70H110V30H170V70H200V30H220V70H250V30H310V70H340V30H360V70H470" fill="none" stroke="#0F9D8A" stroke-width="4"/><text x="70" y="96" text-anchor="middle">0</text><text x="140" y="96" text-anchor="middle">1</text><text x="210" y="96" text-anchor="middle">0</text><text x="280" y="96" text-anchor="middle">1</text><text x="350" y="96" text-anchor="middle">0</text></svg><h3>DHT11 / DHT22</h3><p>Single-wire digital protocol for temperature and humidity. DHT11: ~1 Hz, ±2 °C; DHT22 is more accurate. Keep it away from heat sources.</p></div>
 <div class="card in" style="--d:4"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M40 10V84H460" stroke="#C9C6BC" stroke-width="2.5" fill="none"/><path d="M50 18C120 40 200 64 450 76" fill="none" stroke="#E5484D" stroke-width="4"/><text x="48" y="100">ppm →</text><text x="60" y="14">Rs / R0</text></svg><h3>Gas sensing (researched)</h3><p>MQ metal-oxide sensors: heated element, resistance ratio Rs/R0 vs clean air, a calibration curve, warm-up, and a divider for a 3.3 V ADC.</p></div>
 <div class="card in" style="--d:5"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M30 24H190V64H330" fill="none" stroke="#B42318" stroke-width="5"/><path d="M190 24V64" stroke="#B42318" stroke-width="5" stroke-dasharray="6 6"/><text x="100" y="16" text-anchor="middle">7.4 V</text><text x="270" y="56" text-anchor="middle">5.5 V</text><text x="190" y="96" text-anchor="middle">buck: needs ~1.5 V headroom</text></svg><h3>Power electronics</h3><p>Step-down conversion, dropout, current limits, voltage sag under load, and one common ground for everything.</p></div>
-<div class="card in" style="--d:6"><svg viewBox="0 0 480 104" aria-hidden="true"><rect x="190" y="30" width="100" height="44" rx="10" fill="#FFF4CC" stroke="#17181B" stroke-width="3"/><path d="M190 30L140 10M290 30L340 10M190 74L140 94M290 74L340 94" stroke="#17181B" stroke-width="3"/><circle cx="140" cy="10" r="9" fill="#FFC629" stroke="#17181B" stroke-width="3"/><circle cx="340" cy="94" r="9" fill="#FFC629" stroke="#17181B" stroke-width="3"/><circle cx="340" cy="10" r="9" fill="#2F6FDB" stroke="#17181B" stroke-width="3"/><circle cx="140" cy="94" r="9" fill="#2F6FDB" stroke="#17181B" stroke-width="3"/></svg><h3>Gait</h3><p>Crawl and trot ideas. Sesame alternates side pairs of hips while legs lift in diagonal pairs, so two feet always hold the body.</p></div>
+<div class="card in" style="--d:6"><svg viewBox="0 0 480 104" aria-hidden="true"><rect x="190" y="30" width="100" height="44" rx="10" fill="#FFF4CC" stroke="#17181B" stroke-width="3"/><path d="M190 30L140 10M290 30L340 10M190 74L140 94M290 74L340 94" stroke="#17181B" stroke-width="3"/><circle cx="140" cy="10" r="9" fill="#FFC629" stroke="#17181B" stroke-width="3"/><circle cx="340" cy="94" r="9" fill="#FFC629" stroke="#17181B" stroke-width="3"/><circle cx="340" cy="10" r="9" fill="#2F6FDB" stroke="#17181B" stroke-width="3"/><circle cx="140" cy="94" r="9" fill="#2F6FDB" stroke="#17181B" stroke-width="3"/></svg><h3>Gait</h3><p>Crawl and trot ideas. Our gait alternates side pairs of hips while legs lift in diagonal pairs, so two feet always hold the body.</p></div>
 </div>
 </section>
 
-<!-- 19 · Timeline -->
-<section class="slide" data-n="19">
-<style>
-.tl{position:absolute;left:110px;top:664px;width:1700px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
-.tl div{font-size:21px;line-height:1.32;color:#2A2D32;padding-top:6px}
-.tl b{display:block;font-size:23px;color:var(--ink);margin-bottom:4px}
-.tlline{position:absolute;left:110px;top:640px;width:1700px;height:4px;background:var(--ink);border-radius:2px}
-.tldots{position:absolute;left:110px;top:631px;width:1700px;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}
-.tldots i{width:22px;height:22px;border-radius:50%;background:var(--y);border:3px solid var(--ink)}
-.tldots i:last-child{background:var(--red)}
-</style>
-<h2 class="in">Timeline</h2>
-<p class="sub in" style="--d:1">From research to a walking robot in about six weeks.</p>
-<div class="tlline in" style="--d:1"></div>
-<div class="tldots in" style="--d:2"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="tl">
-<div class="in" style="--d:2"><b>Before report 1</b>Research: Sesame design, gaits, parts</div>
-<div class="in" style="--d:3"><b>Late Oct – Nov</b>Servos, PCA9685, LM2596, battery and screws arrive</div>
-<div class="in" style="--d:4"><b>Nov 12</b>First redesigns: Uno cover, widened frame</div>
-<div class="in" style="--d:5"><b>Nov 21–28</b>Soldering, PCA9685 tests on ESP32, power debugging</div>
-<div class="in" style="--d:6"><b>Nov 23</b>Progress Report #2 with CAD figures</div>
-<div class="in" style="--d:7"><b>Nov 28</b>Backpack, battery-in-frame and enclosed cover designs</div>
-<div class="in" style="--d:8"><b>Dec 1–2</b>Calibration sketch, channel map, smooth motion, trims</div>
-<div class="in" style="--d:9"><b>Dec 6</b>Servo swap; OLED eyes, DHT and buzzers</div>
-<div class="in" style="--d:10"><b>Dec 7</b>ESP32 damaged; ported to the Uno</div>
-</div>
-</section>
 
-<!-- 20 · Status -->
-<section class="slide" data-n="20">
-<style>
-.ok{list-style:none;margin:0;padding:0}
-.ok li{font-size:23px;line-height:1.35;margin-bottom:12px;padding-left:40px;position:relative}
-.ok li::before{content:"";position:absolute;left:2px;top:4px;width:22px;height:12px;border-left:4px solid var(--green);border-bottom:4px solid var(--green);transform:rotate(-45deg)}
-.todo{margin:0;padding-left:30px}
-.todo li{font-size:22px;line-height:1.36;margin-bottom:12px;padding-left:6px}
-.todo li::marker{font-weight:800}
-.s20 h3{font-size:30px;margin-bottom:18px}
-</style>
-<h2 class="in">Where we are</h2>
-<div class="col s20" style="left:128px;top:250px;width:520px">
-<h3 class="in" style="--d:1">Working</h3>
-<ul class="ok in" style="--d:2">
-<li>Servo driver and all 8 servos</li><li>Channel mapping and calibration tools</li><li>Smooth poses</li><li>OLED eye animations</li><li>Rocky chord sounds</li><li>DHT readings (Uno version)</li>
-</ul>
-</div>
-<div class="col s20" style="left:700px;top:250px;width:620px">
-<h3 class="in" style="--d:3">Before the demo</h3>
-<ol class="todo in" style="--d:4">
-<li>Charge both sets of 10440 cells.</li>
-<li>Re-seat R1 (and check L2) at 45° in <code>stand</code>, then restore <code>REST_POSE</code> to {120, 60, 60, 120, 50, 90, 90, 90}.</li>
-<li>Save the final <code>CH</code>, <code>trim</code> and <code>REST_POSE</code> lines, plus a backup file.</li>
-<li>Walk tuning: <code>smooth 0</code>, <code>speed 120</code>, grippy surface.</li>
-<li>Optional: a new ESP32, wired right (3V3 → VCC, V+ empty), for true chords.</li>
-<li>Print the final enclosed cover with the OLED in the face window.</li>
-</ol>
-</div>
-</section>
 
-<!-- 21 · Demo / thanks -->
+<!-- Demo / thanks -->
 <section class="slide" data-n="21">
 <style>
-.ty{position:absolute;left:128px;top:150px}
+.ty{position:absolute;left:128px;top:130px}
 .ty h1{font-size:150px;font-stretch:122%;letter-spacing:-.035em;line-height:.95}
-.ty p{font-size:40px;font-weight:700;margin:18px 0 0}
-.demo{position:absolute;left:128px;top:560px;width:800px}
-.demo .lab{font-size:22px;color:var(--mute);margin-bottom:14px}
-.demo .row{display:flex;flex-wrap:wrap;gap:12px}
-.demo .btn.on{background:var(--y)}
-.out21{font-size:21px;color:#2A2D32;margin-top:18px;min-height:32px}
+.ty p{font-size:40px;font-weight:700;margin:16px 0 0}
+.demo{position:absolute;left:128px;top:440px;width:820px;display:grid;gap:20px}
+.grp{border:2px solid var(--line);border-radius:20px;padding:20px 24px 24px;background:#fff}
+.grp h3{font-size:27px;margin-bottom:2px}
+.grp .lab{font-size:19px;color:var(--mute);margin:0 0 14px}
+.grp .row{display:flex;flex-wrap:wrap;gap:12px}
+.grp.voice{background:var(--yt);border-color:#F3DA8A}
+.out21{font-size:21px;color:#2A2D32;margin:0;min-height:32px}
 </style>
 <div class="ty"><h1 class="in">Thank you</h1><p class="in" style="--d:1">Questions?</p></div>
-<div class="demo in" style="--d:3">
-<div class="lab">Demo script, step by step (sounds play in your browser):</div>
-<div class="row">
-<button class="btn" data-demo="hello">say hello</button><button class="btn" data-demo="stand">stand</button><button class="btn" data-demo="sense">sense</button><button class="btn" data-demo="walk">walk 6</button><button class="btn" data-demo="happy">say happy</button><button class="btn" data-demo="rest">rest</button>
-<button class="btn y" data-demo="all">▶ run whole demo</button>
-</div>
-<p class="out21" id="out21"></p>
+<div class="demo">
+<div class="grp voice in" style="--d:3"><h3>Rocky's voice</h3><p class="lab">Each button plays one chord phrase.</p>
+<div class="row"><button class="btn" data-say="hello">hello</button><button class="btn" data-say="happy">happy</button><button class="btn" data-say="question">question</button><button class="btn" data-say="sad">sad</button><button class="btn" data-say="alarm">alarm</button></div></div>
+<div class="grp in" style="--d:4"><h3>Live demo</h3><p class="lab">Moves and faces, one command at a time.</p>
+<div class="row"><button class="btn" data-demo="stand">stand</button><button class="btn" data-demo="sense">sense</button><button class="btn" data-demo="walk">walk 6</button><button class="btn" data-demo="rest">rest</button><button class="btn y" data-demo="all">▶ run whole demo</button></div></div>
+<p class="out21 in" style="--d:5" id="out21"></p>
 </div>
 </section>
 
@@ -586,7 +508,7 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 <button id="prev" aria-label="Previous slide">←</button>
 <button id="next" aria-label="Next slide">→</button>
 <div class="prog"><i id="bar"></i></div>
-<span class="count" id="count">1 / 21</span>
+<span class="count" id="count">1 / 18</span>
 <button class="fs" id="fs" aria-label="Full screen">⛶</button>
 </nav>
 
@@ -735,21 +657,18 @@ const SL=[
  {r:t=>rig(A(1600,930,.95),POSE.wave(t),FOOT),face:'wink'},
  {r:()=>explode(),face:'normal',stagger:520},
  {r:()=>{const o=tray();for(let i=0;i<8;i++)o['s'+i]=L(190+(i%4)*130,i<4?330:480,1.35);o.pca=L(420,720,1.9);return o},face:'focused',tray:1},
- {r:()=>({...tray(),esp:L(300,460,2.2),ctrl:L(600,700,1.75)}),face:'normal',tray:1},
+ {r:()=>({...tray(),ctrl:L(430,470,2),esp:L(440,780,1.6)}),face:'normal',tray:1},
  {r:()=>({...tray(),oled:L(320,420,2.3,0,1,1),dht:L(700,440,2),bz0:L(180,720,1.9),bz1:L(310,720,1.9),bz2:L(440,720,1.9)}),face:'happy',tray:1,enter(){faceCycle()}},
  {r:()=>({...tray(),battery:L(270,400,2),buck:L(660,400,2)}),face:'normal',tray:1,enter:drawVolt},
  {r:()=>rig(A(1590,900,.95),STAND),face:'curious',stagger:420},
- {r:()=>{const b=rig(A(400,960,1.2),STAND);return{...b,shell:{...b.shell,y:352},oled:{...b.oled,y:347.2},buck:L(250,505,.8),pca:L(400,505,.85),esp:L(545,505,.8),battery:L(400,640,.75)}},face:'happy',stagger:300},
+ {r:()=>{const b=rig(A(400,960,1.2),STAND);return{...b,shell:{...b.shell,y:352,o:.6},oled:{...b.oled,y:347.2},buck:L(250,505,.8),pca:L(400,505,.85),ctrl:L(548,505,.5),battery:L(400,640,.75)}},face:'happy',stagger:300},
  {r:()=>({...fade(tray()),...WL}),face:'focused',enter(){later(800,()=>wires.innerHTML=wiring())}},
  {r:t=>rig(SCANPL,scanPose(t-ST.t0).ps,FOOT),face:'focused',enter:buildScan,tick(t){const i=scanPose(t-ST.t0).i;if(i!==ST.si){ST.si=i;const J=JOINTS[i];document.querySelectorAll('.jl').forEach(e=>e.classList.toggle('on',e.dataset.n===J.n));document.getElementById('term12').innerHTML=`<span class="p">&gt;</span> ch ${J.ch}  <span class="r">→ ${J.n}, ${J.p}</span>`}}},
  {r:t=>rig(A(480,900,1.3),POSE[ST.pose](t),ST.pose==='walk'?FOOT:undefined),face:'normal',enter:startTerm},
  {r:t=>rig(A(560,900,1.45),POSE[POSES14[ST.step][0]](t),POSES14[ST.step][0]==='walk'?FOOT:undefined),face:'normal',steps:4,onStep:stepPoses},
- {r:t=>rig(A(1660,1000,.75),POSE.sweep(t),FOOT),face:'focused',enter:drawTop},
  {r:()=>({...rig(A(1690,1010,.42),STAND),...EL}),face:'sad',enter(){later(900,()=>wires.innerHTML=espWires())}},
  {r:()=>rig(A(1730,236,.44),STAND),face:'sad'},
  {r:()=>rig(A(1730,236,.44),STAND),face:'curious'},
- {r:t=>{const u=Math.max(0,(t-ST.t0)/9);return rig(A(130+Math.min(1,u)*1560,640,.55),u<1?POSE.walk(t):STAND,FOOT)},face:'focused',enter(){later(9000,()=>face('surprised'))}},
- {r:()=>rig(A(1560,900,1.05),STAND),face:'happy'},
  {r:t=>rig(A(1360,900,1.45),POSE[ST.demoPose](t),ST.demoPose==='walk'?FOOT:undefined),face:'happy',enter(){ST.demoPose='stand';document.getElementById('out21').textContent=''}}
 ];
 
@@ -819,7 +738,7 @@ const bar=document.getElementById('bar'),count=document.getElementById('count');
 function go(n,step=0,force){
   n=Math.max(0,Math.min(SL.length-1,n));if(n===ST.i&&!force&&step===ST.step)return;
   const changed=n!==ST.i||force;
-  if(changed){ST.timers.forEach(id=>{clearTimeout(id);clearInterval(id)});ST.timers=[];wires.innerHTML='';
+  if(changed){try{if(!clip.paused)clip.pause()}catch(e){}ST.timers.forEach(id=>{clearTimeout(id);clearInterval(id)});ST.timers=[];wires.innerHTML='';
     sections.forEach((s,i)=>s.classList.toggle('on',i===n));ST.i=n;ST.t0=performance.now()/1000;}
   ST.step=step;const sl=SL[n];
   if(changed){face(sl.face);trayline.setAttribute('opacity',sl.tray?1:0);retarget(sl.stagger??180);sl.enter&&sl.enter();}
@@ -831,20 +750,25 @@ const next=()=>{const sl=SL[ST.i];if(sl.steps&&ST.step<sl.steps-1)go(ST.i,ST.ste
 const prev=()=>{const sl=SL[ST.i];if(sl.steps&&ST.step>0)go(ST.i,ST.step-1);else{const p=SL[ST.i-1];go(ST.i-1,p&&p.steps?p.steps-1:0)}};
 document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
 document.getElementById('fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button')&&(e.key===' '||e.key==='Enter'))return;
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('button,video')&&(e.key===' '||e.key==='Enter'))return;
   if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}else if(e.key==='Home')go(0);else if(e.key==='End')go(SL.length-1);else if(e.key==='f')document.getElementById('fs').click()});
 const view=document.getElementById('view');let sx=null;
 view.addEventListener('pointerdown',e=>{sx=e.clientX});
-view.addEventListener('pointerup',e=>{if(e.target.closest('button,a'))return;const dx=e.clientX-(sx??e.clientX);if(Math.abs(dx)>50){dx<0?next():prev()}else next();sx=null});
+view.addEventListener('pointerup',e=>{if(e.target.closest('button,a,video,.clip'))return;const dx=e.clientX-(sx??e.clientX);if(Math.abs(dx)>50){dx<0?next():prev()}else next();sx=null});
 
 /* slide buttons */
-document.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.say;play(n);face(SAYFACE[n]);fcTimer=Date.now()+3000}));
+document.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>{const n=b.dataset.say;play(n);face(SAYFACE[n]);fcTimer=Date.now()+3000;const o=document.getElementById('out21');if(ST.i===SL.length-1)o.textContent='> say '+n}));
 document.querySelector('[data-act=sense]').addEventListener('click',()=>{face('curious');fcTimer=Date.now()+3000;const o=document.getElementById('out7');o.textContent='> sense: temperature and humidity go to the Serial Monitor. Breathe on the sensor to see humidity rise.'});
 document.querySelectorAll('[data-pose]').forEach(b=>b.addEventListener('click',()=>go(13,+b.dataset.pose)));
 const out21=document.getElementById('out21');
 const DEMO={hello:()=>{play('hello');face('wink');out21.textContent='> say hello'},stand:()=>{ST.demoPose='stand';retarget(0);face('normal');out21.textContent='> stand'},sense:()=>{face('curious');out21.textContent='> sense: prints temperature and humidity; breathe on the DHT to raise humidity'},walk:()=>{ST.demoPose='walk';retarget(0);face('focused');out21.textContent='> walk 6';const id=later(4300,()=>{ST.demoPose='stand';retarget(0);face('normal')})},happy:()=>{play('happy');face('happy');out21.textContent='> say happy'},rest:()=>{ST.demoPose='rest';retarget(0);face('sleepy');out21.textContent='> rest'}};
 document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.demo;if(k==='all'){const seq=['hello','stand','sense','walk','happy','rest'],gap=[0,1600,3200,5600,10600,12600];seq.forEach((s,i)=>later(gap[i],DEMO[s]))}else DEMO[k]()}));
 
+/* video slot */
+const clip=document.getElementById('clip'),clipbox=document.getElementById('clipbox');
+const noClip=()=>clipbox.classList.add('empty');
+clip.addEventListener('error',noClip);
+if(clip.error||clip.networkState===3)noClip();
 /* stage fit */
 const stage=document.getElementById('stage');
 function fit(){const w=view.clientWidth,h=view.clientHeight,k=Math.min(w/1920,h/1080);stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`}
