@@ -363,7 +363,7 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 <li class="in" style="--d:1">Stand, fold, rest and walk poses, with a diagonal-pair walking gait</li>
 <li class="in" style="--d:2">Smooth motion: servos glide to targets, with small gaps to cut current spikes</li>
 <li class="in" style="--d:3">Calibration built in: <code>scan</code>, <code>ch N</code>, <code>sweep</code>, per-servo <code>trim</code>, and <code>trims</code> prints a line to paste into the code</li>
-<li class="in" style="--d:4">Every command triggers its own eyes and chord</li>
+<li class="in" style="--d:4">Commands change the eyes to match: sleepy at rest, focused while walking, curious when sensing, and <code>say</code> plays the chord phrases</li>
 </ul>
 <div class="term term13 in" style="--d:5" id="term13"></div>
 <p class="files in" style="--d:6">sesame_rocky_uno.ino (Uno, current), sesame_rocky.ino (ESP32), sesame_calibrate.ino</p>
@@ -425,15 +425,19 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 <!-- 17 · Other problems -->
 <section class="slide" data-n="17">
 <style>
-.pg{position:absolute;left:128px;top:272px;width:1664px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.pg .card{padding:24px 26px;min-height:212px}
-.pg h3{font-size:27px;margin-bottom:10px}
-.pg p{font-size:23px}
+.pg{position:absolute;left:128px;top:250px;width:1664px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pg .card{padding:22px 24px;min-height:186px}
+.pg h3{font-size:26px;margin-bottom:8px}
+.pg p{font-size:22px}
+.pg .feat{min-height:0;grid-column:1/-1;background:var(--yt);border-color:#F3DA8A;display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px;align-items:center}
+.pg .feat h3{font-size:28px;margin:0}
+.pg .feat p{font-size:22px}
 .pg p b{color:var(--green)}
 </style>
 <h2 class="in">Everything else that went wrong</h2>
 <div class="pg">
-<div class="card in" style="--d:1"><h3>Upload: "serial noise or corruption"</h3><p><b>Fix:</b> upload at 115200, hold BOOT, unplug wires while uploading.</p></div>
+<div class="card feat in" style="--d:1"><h3>The Uno froze after about 45 seconds</h3><p>The I²C bus locked up and the program hung waiting for it. <b>Fix:</b> a slower 100 kHz bus clock and a Wire timeout, so a stuck transfer is dropped instead of freezing the robot.</p></div>
+<div class="card in" style="--d:2"><h3>Upload: "serial noise or corruption"</h3><p><b>Fix:</b> upload at 115200, hold BOOT, unplug wires while uploading.</p></div>
 <div class="card in" style="--d:2"><h3>"Failed to communicate with flash chip"</h3><p><b>Fix:</b> keep wires off boot/flash pins P0, P2, P12, P15, P6–P11.</p></div>
 <div class="card in" style="--d:3"><h3>Buck had no input voltage</h3><p><b>Fix:</b> a continuity test found a broken wire inside the battery holder.</p></div>
 <div class="card in" style="--d:4"><h3>Melted battery holder</h3><p><b>Fix:</b> tin parts separately, join in 1–2 s, keep the tip clean; buy pre-wired holders.</p></div>
@@ -458,7 +462,7 @@ code,.k{font-family:var(--mono);font-size:.86em;background:var(--yt);padding:.06
 <h2 class="in">The sensor engineering behind it</h2>
 <div class="th">
 <div class="card in" style="--d:1"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M10 80H40V24H80V80H200V24H240V80H360V24H400V80H470" fill="none" stroke="#17181B" stroke-width="4"/><rect x="40" y="24" width="40" height="56" fill="#FFC629" opacity=".7"/><rect x="200" y="24" width="40" height="56" fill="#FFC629" opacity=".7"/><rect x="360" y="24" width="40" height="56" fill="#FFC629" opacity=".7"/><text x="140" y="100" text-anchor="middle">20 ms</text></svg><h3>Servo PWM</h3><p>50 Hz signal; pulse width sets the angle (732–2929 µs here). The PCA9685 makes 16 channels at 12-bit resolution.</p></div>
-<div class="card in" style="--d:2"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M20 40H460" stroke="#2F6FDB" stroke-width="5"/><path d="M20 62H460" stroke="#8E4EC6" stroke-width="5"/><path d="M150 40V12M170 62V12M330 40V12M350 62V12" stroke="#5B6068" stroke-width="2.5"/><rect x="110" y="0" width="100" height="18" rx="5" fill="#17181B"/><rect x="290" y="0" width="100" height="18" rx="5" fill="#17181B"/><text x="160" y="90" text-anchor="middle">PCA9685 0x40</text><text x="340" y="90" text-anchor="middle">OLED 0x3C</text></svg><h3>I²C bus</h3><p>Two shared wires (SDA, SCL). Several devices can share them because each has a unique address.</p></div>
+<div class="card in" style="--d:2"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M20 40H460" stroke="#2F6FDB" stroke-width="5"/><path d="M20 62H460" stroke="#8E4EC6" stroke-width="5"/><path d="M150 40V12M170 62V12M330 40V12M350 62V12" stroke="#5B6068" stroke-width="2.5"/><rect x="110" y="0" width="100" height="18" rx="5" fill="#17181B"/><rect x="290" y="0" width="100" height="18" rx="5" fill="#17181B"/><text x="160" y="90" text-anchor="middle">PCA9685 0x40</text><text x="340" y="90" text-anchor="middle">OLED 0x3C</text></svg><h3>I²C bus</h3><p>Two shared wires (SDA, SCL); each device has a unique address. A locked bus froze our Uno, fixed with a 100 kHz clock and a Wire timeout.</p></div>
 <div class="card in" style="--d:3"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M10 70H60V30H80V70H110V30H170V70H200V30H220V70H250V30H310V70H340V30H360V70H470" fill="none" stroke="#0F9D8A" stroke-width="4"/><text x="70" y="96" text-anchor="middle">0</text><text x="140" y="96" text-anchor="middle">1</text><text x="210" y="96" text-anchor="middle">0</text><text x="280" y="96" text-anchor="middle">1</text><text x="350" y="96" text-anchor="middle">0</text></svg><h3>DHT11 / DHT22</h3><p>Single-wire digital protocol for temperature and humidity. DHT11: ~1 Hz, ±2 °C; DHT22 is more accurate. Keep it away from heat sources.</p></div>
 <div class="card in" style="--d:4"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M40 10V84H460" stroke="#C9C6BC" stroke-width="2.5" fill="none"/><path d="M50 18C120 40 200 64 450 76" fill="none" stroke="#E5484D" stroke-width="4"/><text x="48" y="100">ppm →</text><text x="60" y="14">Rs / R0</text></svg><h3>Gas sensing (researched)</h3><p>MQ metal-oxide sensors: heated element, resistance ratio Rs/R0 vs clean air, a calibration curve, warm-up, and a divider for a 3.3 V ADC.</p></div>
 <div class="card in" style="--d:5"><svg viewBox="0 0 480 104" aria-hidden="true"><path d="M30 24H190V64H330" fill="none" stroke="#B42318" stroke-width="5"/><path d="M190 24V64" stroke="#B42318" stroke-width="5" stroke-dasharray="6 6"/><text x="100" y="16" text-anchor="middle">7.4 V</text><text x="270" y="56" text-anchor="middle">5.5 V</text><text x="190" y="96" text-anchor="middle">buck: needs ~1.5 V headroom</text></svg><h3>Power electronics</h3><p>Step-down conversion, dropout, current limits, voltage sag under load, and one common ground for everything.</p></div>
